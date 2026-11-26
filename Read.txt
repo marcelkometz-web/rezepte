@@ -79,12 +79,17 @@ Zusätzliche Filter: Low-Carb, High-Protein, Airfryer und Favoriten.
 Rezepte mit mehreren Mahlzeit-Kategorien können unter mehreren Filtern passen.
 Alte Kategorienformate werden beim Lesen vereinheitlicht.
 
-Mehrere Suchbegriffe kombinieren, etwa „Hähnchen Brokkoli“. Alle eingegebenen
-Begriffe müssen zum Rezept passen. Durchsucht werden Titel, Zutaten,
-Zubereitung, Beschreibung und Tipps. Umlaute und Schreibweisen wie
+Mehrere Suchbegriffe kombinieren, etwa „Hähnchen Paprika“. Die Suche prüft
+Lebensmittel anhand der angegebenen Zutaten. Gewürze wie Salz und Pfeffer
+liefern keine Treffer. „Paprika“ findet das Gemüse, nicht Paprikapulver oder
+Paprika edelsüß. Eine Gewürz-Erwähnung in Zubereitung, Beschreibung oder Tipps
+reicht nicht als Zutatennachweis. Gerichtsnamen wie „Lasagne“ oder „Sarma“
+bleiben suchbar. Die Zutatenliste ist maßgeblich, wenn ältere Suchbegriffe
+davon abweichen. Gewürze werden weiterhin im Rezept angezeigt und beim Kochen
+verwendet; nur die Suche lässt sie aus. Umlaute und Schreibweisen wie
 „Hähnchen“ / „Haehnchen“ werden berücksichtigt. Mit dem × wird die Suche geleert.
 
-Die Gruppen Fleisch & Fisch, Gemüse, Proteine & Milch sowie Basics & Gewürze
+Die Gruppen Fleisch & Fisch, Gemüse, Proteine & Milch sowie Weitere Zutaten
 helfen beim Zusammenstellen der Zutaten-Suche. Ein zweites Antippen entfernt
 eine Zutat wieder. Bei leeren Ergebnissen die Suche oder Filter zurücksetzen.
 

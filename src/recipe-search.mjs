@@ -23,8 +23,8 @@ const COMMON_FOODS = ['Fisch','Kabeljau','Forelle','Schinken','Salami','Wurst','
 // Curry remains a dish-name query (e.g. Gemüsecurry), but the seasoning itself
 // cannot supply ingredient evidence. Salt, pepper and other spice queries do
 // not become matches through recipe titles either.
-const SPICE_WORD = /^(?:(?:meer|jod|kraeuter|knoblauch|zwiebel)?salz|pfeffer(?:koerner)?|pfefferminze|kraeuter(?:mischung)?|basilikum|petersilie|schnittlauch|oregano|rosmarin|thymian|dill|minze|majoran|bohnenkraut|estragon|salbei|lorbeer(?:blatt|blaetter)?|koriander|kreuzkuemmel|kuemmel|muskat(?:nuss)?|kurkuma|zimt|vanille(?:mark|extrakt)?|nelken?|anis|piment|wacholder(?:beeren)?|cayenne(?:pfeffer)?|chilipfeffer|gewuerz(?:e|mischung)?|currypulver|curry)$/;
-const SPICE_FORM = /^(?:paprika|knoblauch|ingwer|chili|zwiebel)[a-z]*(?:pulver|granulat|flocken|gewuerz|salz)[a-z]*$/;
+const SPICE_WORD = /^(?:[a-z]*salz(?:e|flocken)?|pfeffer(?:koerner)?|pfefferminze|kraeuter(?:mischung)?|basilikum|petersilie|schnittlauch|oregano|rosmarin|thymian|dill|minze|majoran|bohnenkraut|estragon|salbei|lorbeer(?:blatt|blaetter)?|koriander|kreuzkuemmel|kuemmel|muskat(?:nuss)?|kurkuma|zimt|vanille(?:mark|extrakt)?|nelken?|anis|piment|wacholder(?:beeren)?|cayenne(?:pfeffer)?|chilipfeffer|gewuerz(?:e|mischung)?|currypulver|curry)$/;
+const SPICE_FORM = /^(?:paprika|knoblauch|ingwer|chili|zwiebel)[a-z]*(?:pulver|granulat|flocken|gewuerz|salz|edelsuess|rosenscharf|aroma|extrakt)[a-z]*$/;
 const SEASONING = /^(?:edelsuess[a-z]*|rosenscharf[a-z]*|scharf[a-z]*|geraeuchert[a-z]*|gemahlen[a-z]*|getrocknet[a-z]*|pulver|granulat|flocken|gewuerz[a-z]*)$/;
 const FRESH = /^(?:frisch[a-z]*|roh[a-z]*|gehackt[a-z]*|gerieben[a-z]*|gewuerfelt[a-z]*|geschnitten[a-z]*|gegrillt[a-z]*|geroestet[a-z]*|eingelegt[a-z]*|abgetropft[a-z]*|entkernt[a-z]*|geschaelt[a-z]*|geputzt[a-z]*|rot[a-z]*|gelb[a-z]*|gruen[a-z]*|orange[a-z]*)$/;
 const QUALIFIER = /^(?:edelsuess[a-z]*|rosenscharf[a-z]*|scharf[a-z]*|geraeuchert[a-z]*|gemahlen[a-z]*|getrocknet[a-z]*|pulver|granulat|flocken|frisch[a-z]*|roh[a-z]*|gehackt[a-z]*|gerieben[a-z]*|gewuerfelt[a-z]*|geschnitten[a-z]*|gegrillt[a-z]*|geroestet[a-z]*|eingelegt[a-z]*|abgetropft[a-z]*|entkernt[a-z]*|geschaelt[a-z]*|geputzt[a-z]*|fein|grob|rot[a-z]*|gelb[a-z]*|gruen[a-z]*)$/;
@@ -45,7 +45,7 @@ function ingredientText(recipe, normalize) {
 function ingredientParts(source) {
   // A decimal comma belongs to its quantity. Qualifiers belong to the food
   // before the comma: splitting "Paprika, edelsüß" would invent a vegetable.
-  const pieces = source.split(/\n|;|\||(?<!\d),|,(?!\d)|\s+(?:und|mit)\s+|[+&]/);
+  const pieces = source.replace(/(\d),(?=\d)/g,'$1.').split(/\n|;|\||,|\s+(?:und|mit)\s+|[+&]/);
   const parts = [];
   for(const piece of pieces) {
     const part=piece.trim(),tokens=words(part);
@@ -63,7 +63,10 @@ function searchableIngredients(source) {
     const before=words(part.slice(0,offset)),after=words(part.slice(offset+word.length));
     // Decide per occurrence, so "1 Paprika, 1 TL Paprikapulver" retains the
     // vegetable and a powder elsewhere on the same line cannot hide it.
-    if(SEASONING.test(before.at(-1)||'')||SEASONING.test(after[0]||''))return ' ';
+    const qualifiers=[before.at(-1)||'',after[0]||''].filter(token=>SEASONING.test(token));
+    // A hot pepper pod is still a vegetable; 'scharfe Paprikaschote' is not
+    // the shorthand seasoning 'Paprika scharf'. Powder qualifiers stay banned.
+    if(qualifiers.length&&!(/schote[n]?$/.test(word)&&qualifiers.every(token=>/^scharf/.test(token))))return ' ';
     const fresh=FRESH.test(before.at(-1)||'')||FRESH.test(after[0]||'')||/^(?:aus\s+dem\s+glas|in\s+streifen|in\s+wuerfeln)\b/.test(part.slice(offset+word.length).trim());
     const wholeFood=/(?:schote[n]?|wurzel|zehe[n]?|mark)$/.test(word)||/^(?:spitz|gemuese|ofen)paprika$/.test(word);
     const measured=/\b(?:tl|teeloeffel|prise[n]?|messerspitze[n]?)\s+(?:[a-z]+\s+){0,3}$/.test(part.slice(0,offset));
@@ -74,7 +77,6 @@ function searchableIngredients(source) {
 export function createRecipeSearch(ingredientNames, normalize) {
   const groups=FOOD_ALIASES.map(group=>group.map(normalize));
   for(const name of [...ingredientNames,...COMMON_FOODS].map(normalize))if(!groups.some(group=>group.includes(name)))groups.push([name]);
-  const aliases=groups.flat();
   const wordMatches=(word,alias)=>word===alias||(alias.length>=4&&word.startsWith(alias));
   return (recipe,query='')=>{
     const terms=normalize(query).split(/[\s,;+]+/).filter(Boolean);
@@ -84,8 +86,11 @@ export function createRecipeSearch(ingredientNames, normalize) {
     return terms.every(term=>{
       const family=groups.find(group=>group.includes(term));
       if(family)return tokens.some(word=>family.some(alias=>wordMatches(word,alias)));
-      const knownFood=term.length>=4&&aliases.some(alias=>alias.length>=4&&(term.startsWith(alias)||alias.startsWith(term)));
-      return ingredients.includes(term)||(!knownFood&&title.includes(term));
+      const related=term.length>=4?groups.filter(group=>group.some(alias=>alias.length>=4&&(term.startsWith(alias)||alias.startsWith(term)))):[];
+      if(ingredients.includes(term))return true;
+      // Compound dish names remain searchable, while their food prefix still
+      // needs ingredient evidence (Paprikapfanne cannot be rescued by powder).
+      return title.includes(term)&&(!related.length||related.some(group=>tokens.some(word=>group.some(alias=>wordMatches(word,alias)))));
     });
   };
 }

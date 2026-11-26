@@ -6,7 +6,7 @@ import {INGREDIENT_GROUPS,matches} from '../src/domain.mjs';
 const recipe = ingredients => ({title:'Familiengericht',zutaten_liste:ingredients});
 
 test('spices cannot match through ingredients, titles or any narrative field',()=>{
-  for(const term of ['Salz','Pfeffer','Paprikapulver','Knoblauchgranulat','Ingwerpulver','Chiliflocken','Kräuter','Basilikum','Zimt']) {
+  for(const term of ['Salz','Speisesalz','Meersalz','Steinsalz','Himalayasalz','Salzflocken','Pfeffer','Paprikapulver','Paprikaaroma','Paprikaextrakt','Paprikaedelsüß','Knoblauchgranulat','Ingwerpulver','Chiliflocken','Kräuter','Basilikum','Zimt']) {
     const row={title:term,ingredients:term,zutaten_liste:term,prep:term,stove_step:term,oven_step:term,airfryer_step:term,description:term,tipps:term};
     assert.equal(matches(row,term),false,term);
   }
@@ -14,12 +14,21 @@ test('spices cannot match through ingredients, titles or any narrative field',()
 });
 
 test('paprika requires vegetables and cannot use a powder-only recipe title',()=>{
-  for(const ingredients of ['1 TL Paprikapulver','Paprika, edelsüß','0,5 TL Paprika','Paprika (geräuchert)','gemahlene Paprika','Paprika rosenscharf','1 Prise Paprika','Paprika-Flocken']) {
+  for(const ingredients of ['1 TL Paprikapulver','Paprika, edelsüß','0,5 TL Paprika','Paprika (geräuchert)','gemahlene Paprika','Paprika rosenscharf','1 Prise Paprika','Paprika-Flocken','Paprikaaroma','Paprikaextrakt','Paprikaedelsüß']) {
     assert.equal(matches({...recipe(ingredients),title:'Paprika-Hähnchen'},'Paprika'),false,ingredients);
   }
-  for(const ingredients of ['1 Paprika','Rote Paprika, roh, geputzt','2 Paprikaschoten','1 Spitzpaprika','150 g Gemüsepaprika','geröstete Paprika','Paprika aus dem Glas, abgetropft','1 EL Paprikamark']) {
+  for(const ingredients of ['1 Paprika','Rote Paprika, roh, geputzt','2 Paprikaschoten','1 scharfe Paprikaschote','1 Spitzpaprika','150 g Gemüsepaprika','geröstete Paprika','Paprika aus dem Glas, abgetropft','1 EL Paprikamark']) {
     assert.equal(matches(recipe(ingredients),'Paprika'),true,ingredients);
   }
+});
+
+test('compound dish names keep matching while the named foods require real ingredient evidence',()=>{
+  const row={title:'Paprikapfanne mit Hähnchen',zutaten_liste:'150 g Hähnchenbrust\n1 rote Paprika'};
+  assert.equal(matches(row,'Paprikapfanne'),true);
+  assert.equal(matches({...row,zutaten_liste:'150 g Hähnchenbrust\n1 TL Paprikapulver'},'Paprikapfanne'),false);
+  assert.equal(matches({title:'Hähnchenpfanne',zutaten_liste:'150 g Hähnchenbrust'},'Hähnchenpfanne'),true);
+  assert.equal(matches({title:'Hähnchenpfanne',zutaten_liste:'150 g Tofu'},'Hähnchenpfanne'),false);
+  assert.equal(matches({title:'Tomatensuppe',zutaten_liste:'200 g Tomaten'},'Tomatensuppe'),true);
 });
 
 test('spice masking applies per occurrence and preserves mixed legacy ingredient lines',()=>{
