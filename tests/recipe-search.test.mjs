@@ -6,11 +6,15 @@ import {INGREDIENT_GROUPS,matches} from '../src/domain.mjs';
 const recipe = ingredients => ({title:'Familiengericht',zutaten_liste:ingredients});
 
 test('spices cannot match through ingredients, titles or any narrative field',()=>{
-  for(const term of ['Salz','Speisesalz','Meersalz','Steinsalz','Himalayasalz','Salzflocken','Pfeffer','Paprikapulver','Paprikaaroma','Paprikaextrakt','Paprikaedelsüß','Knoblauchgranulat','Ingwerpulver','Chiliflocken','Kräuter','Basilikum','Zimt']) {
+  for(const term of ['Salz','Speisesalz','Meersalz','Steinsalz','Himalayasalz','Salzflocken','Pfeffer','Sichuanpfeffer','Zitronenpfeffer','Grillgewürz','Hähnchengewürz','Senfpulver','Paprikapulver','Paprikaaroma','Paprikaextrakt','Paprikaedelsüß','Knoblauchgranulat','Ingwerpulver','Chiliflocken','Kräuter','Basilikum','Zimt']) {
     const row={title:term,ingredients:term,zutaten_liste:term,prep:term,stove_step:term,oven_step:term,airfryer_step:term,description:term,tipps:term};
     assert.equal(matches(row,term),false,term);
   }
   assert.equal(matches(recipe('300 g Hähnchen\nSalz\nPfeffer'),'Hähnchen Salz'),false);
+  assert.equal(matches(recipe('180 g Pute\n1 TL Hähnchengewürz'),'Hähnchen'),false);
+  assert.equal(matches(recipe('180 g Pute\n1 TL Hähnchengewürz'),'Pute'),true);
+  assert.equal(matches(recipe('1 TL Senfpulver'),'Senf'),false);
+  assert.equal(matches(recipe('10 g Senf'),'Senf'),true);
 });
 
 test('paprika requires vegetables and cannot use a powder-only recipe title',()=>{
