@@ -1,3 +1,4 @@
+import {createRecipeSearch} from './recipe-search.mjs';
 export const MEALS = { fruehstueck:'Frühstück', mittag:'Mittagessen', abend:'Abendessen', dessert:'Nachtisch', snacks:'Snacks' };
 export const SNACK_TYPES = { kuchen:'Kuchen', kekse:'Kekse', sonstiges:'Sonstiges' };
 export const SIDES = {
@@ -11,10 +12,11 @@ export const INGREDIENT_GROUPS = {
   'Fleisch & Fisch':['Hähnchen','Rind','Hackfleisch','Schwein','Pute','Lachs','Garnelen','Thunfisch','Speck'],
   'Gemüse':['Brokkoli','Wirsing','Zucchini','Blumenkohl','Spinat','Kohlrabi','Lauch','Möhren','Kartoffeln','Süßkartoffel','Paprika','Tomaten','Gurke','Pilze','Bohnen','Erbsen','Spitzkohl','Avocado','Kürbis','Aubergine'],
   'Proteine & Milch':['Eier','Quark','Feta','Mozzarella','Parmesan','Frischkäse','Sahne','Joghurt','Butter','Tofu'],
-  'Basics & Gewürze':['Knoblauch','Zwiebel','Schalotte','Chili','Ingwer','Kräuter','Senf','Tomatenmark','Nüsse','Mandeln']
+  'Weitere Zutaten':['Knoblauch','Zwiebel','Schalotte','Chili','Ingwer','Senf','Tomatenmark','Nüsse','Mandeln']
 };
 export const text = value => String(value ?? '').replace(/\\r\\n|\\n|\\r/g,'\n').replace(/\r\n?/g,'\n');
 export const fold = value => text(value).toLocaleLowerCase('de').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const matchesSearch = createRecipeSearch(Object.values(INGREDIENT_GROUPS).flat(),fold);
 export function categories(value) {
   if(Array.isArray(value)) return value.map(x=>fold(text(x).trim())).filter(Boolean);
   let s=String(value??'').trim();
@@ -83,8 +85,7 @@ export function matches(recipe,query='',filter='all',favorites=[]) {
   if(filter==='nutrition-check'&&!nutritionIssues(recipe).length) return false;
   if(Object.hasOwn(SNACK_TYPES,filter)&&snackType(recipe)!==filter) return false;
   if(filter in MEALS&&!meals(recipe).includes(filter)) return false;
-  const haystack=fold([recipe.title,recipe.ingredients,recipe.zutaten_liste,recipe.prep,recipe.stove_step,recipe.oven_step,recipe.airfryer_step,recipe.description,recipe.tipps].join(' '));
-  return fold(query).split(/[\s,]+/).filter(Boolean).every(term=>haystack.includes(term));
+  return matchesSearch(recipe,query);
 }
 const fractions={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875};
 export function quantity(value) {

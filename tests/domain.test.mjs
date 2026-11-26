@@ -15,8 +15,8 @@ test('category whitespace in imported arrays does not hide meals or low-carb rec
  }
 });
 test('ingredient search combines all words and normalizes German spellings without regex injection',()=>{
- const r={id:1,title:'Hähnchen mit Gemüse',category:'{mittag,lowcarb}',ingredients:'brokkoli',prep:'Mit Kräutern und Möhren garen'};
- assert.ok(matches(r,'Haehnchen Brokkoli'));assert.ok(matches(r,'Kräuter Möhren'));assert.equal(matches(r,'Hähnchen Rind'),false);assert.equal(matches(r,'['),false);assert.ok(matches(r,'','abend')===false);
+ const r={id:1,title:'Hähnchen mit Gemüse',category:'{mittag,lowcarb}',ingredients:'Hähnchen, Brokkoli, Möhren',prep:'Mit Kräutern und Möhren garen'};
+ assert.ok(matches(r,'Haehnchen Brokkoli'));assert.ok(matches(r,'Möhren Brokkoli'));assert.equal(matches(r,'Kräuter Möhren'),false);assert.equal(matches(r,'Hähnchen Rind'),false);assert.equal(matches(r,'['),false);assert.ok(matches(r,'','abend')===false);
 });
 test('high-protein results require a known finite protein value above the threshold',()=>{
  for(const prot of [undefined,null,'unbekannt',Infinity,24.9])assert.equal(matches({title:'Test',prot},'','highprotein'),false);
