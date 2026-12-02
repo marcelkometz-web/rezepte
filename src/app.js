@@ -7870,26 +7870,16 @@ ${n}`), u.currentTarget), "button secondary"), S("Drucken / als PDF", () => Ed(t
           !await b() || !d() || (C(await $().rpc("rg_activate_ai_provider", { provider: l })), d() && (await he({ quiet: true }), d() && (document.querySelector(".personal-ai-panel")?.dispatchEvent(new Event("aiaccesschanged")), r.textContent = `Familienstandard: ${Ce(wt())}. Eigene Auswahlen bleiben erhalten.`, f.textContent = `${c} ist als Familienstandard eingerichtet. Pers\xF6nliche Auswahlen bleiben erhalten.`, J(`${c} ist jetzt der Familienstandard f\xFCr Konten ohne eigene Auswahl.`))));
         }, y;
         if (t) {
-          let k = G(`${c}-API-Schl\xFCssel`, "api_key", "", { type: "password", autocomplete: "off", autocapitalize: "none", spellcheck: "false", required: true, minlength: 20, maxlength: l === "openai" ? 512 : 256, placeholder: `Neuen ${c}-Schl\xFCssel eintragen` }), _ = k.querySelector("input"), T = o("form", { class: "ai-key-form" }, k, E("Der Schl\xFCssel wird serverseitig verschl\xFCsselt f\xFCr eure Familie gespeichert und anschlie\xDFend nicht wieder angezeigt. Mitglieder erhalten den Schl\xFCssel nicht."), re()), I = () => e() && n.value === l, D = (x) => {
-            if (!T.dataset.busy) return g++, n.disabled = true, T.dataset.dirty = "true", te(T, async () => {
-              I() && await x();
-            }).finally(() => {
-              I() && (n.disabled = false, _.value || delete T.dataset.dirty);
-            });
-          };
-          T.addEventListener("input", () => {
-            T.dataset.dirty = "true";
-          }), T.addEventListener("submit", (x) => {
-            x.preventDefault(), D(async () => {
-              let w = C(await $().rpc("rg_set_ai_provider_key", { provider: l, api_key: _.value.trim() }));
-              _.value = "", d() && (m(w), document.querySelector(".personal-ai-panel")?.dispatchEvent(new Event("aiaccesschanged")), await b() && d() && (document.querySelector(".personal-ai-panel")?.dispatchEvent(new Event("aiaccesschanged")), J(`${c}-Zugang gespeichert und gepr\xFCft. Jede Person w\xE4hlt ihre KI unter \u201EMeine KI\u201C.`)));
-            });
-          }), T.append(ce(o("button", { type: "submit", class: "button" }, "Schl\xFCssel speichern & pr\xFCfen"), S("Verbindung pr\xFCfen", () => D(b), "button secondary"), S("Als Familienstandard verwenden", () => D(v), "button secondary"), S("Schl\xFCssel entfernen", () => {
-            confirm(`Gemeinsamen ${c}-Schl\xFCssel entfernen? Anfragen an diesen Anbieter sind danach nicht mehr m\xF6glich.`) && D(async () => {
-              let x = C(await $().rpc("rg_set_ai_provider_key", { provider: l, api_key: null }));
-              _.value = "", d() && (m(x), document.querySelector(".personal-ai-panel")?.dispatchEvent(new Event("aiaccesschanged")));
-            });
-          }, "button danger"))), y = T;
+          const management = o("a", {
+            href: "/abnehmen/zuhause/?manage=ai#home", target: "_blank",
+            rel: "noopener noreferrer", class: "button"
+          }, "KI-Zugänge in Zuhause verwalten");
+          y = o("div", { class: "ai-central-keys" },
+            E("Zum Speichern oder Entfernen eines gemeinsamen Schlüssels bestätigst du in Zuhause dein App-Passwort."),
+            management, ce(
+              S("Verbindung prüfen", event => W(b, event.currentTarget), "button secondary"),
+              S("Als Familienstandard verwenden", event => W(v, event.currentTarget), "button secondary")
+            ));
         } else y = o("div", {}, E("Die Familienverwaltung richtet den gemeinsamen Anbieter ein. Du brauchst keinen eigenen API-Schl\xFCssel."), S("Verbindung pr\xFCfen", (k) => W(b, k.currentTarget), "button secondary"));
         i.replaceChildren(en("settings-ai-model", l, `Testmodell (${c})`), o("p", { class: "muted small" }, l === "openai" ? "Die Garten-App nutzt OpenAI-Modelle \xFCber die API. Ein ChatGPT-Abo enth\xE4lt kein API-Guthaben. Abrechnung und Projektlimits gelten f\xFCr alle Familienanfragen zusammen. Schl\xFCssel anlegen: " : "Einen Gemini-API-Schl\xFCssel erh\xE4ltst du hier: ", o("a", { href: l === "openai" ? "https://platform.openai.com/api-keys" : "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener noreferrer" }, l === "openai" ? "OpenAI API-Schl\xFCssel \u2197" : "Google AI Studio \u2197")), E("\u201EVerbindung pr\xFCfen\u201C erzeugt eine kurze API-Antwort und kann Kosten verursachen. Die vom Betreiber gesetzten Stunden- und Tageslimits gelten gemeinsam f\xFCr beide Anbieter."), f, y), (async () => {
           let k = g;

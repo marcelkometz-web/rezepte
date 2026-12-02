@@ -31,15 +31,14 @@ Zubereitungsschritte wurden redaktionell auf Zutaten, Zustände und Garregeln ge
 
 Eine getrennte, manuell kuratierte Liste ordnet elf vorhandene stückige Eintöpfe, Gulasch-, Chili- und Bohnentopfgerichte zusätzlich der Kategorie `eintoepfe` zu. Fein pürierte Cremesuppen und nicht eindeutig passende Suppen werden nicht pauschal umbenannt. Vorhandene Kategorien bleiben erhalten; ausschließlich `eintoepfe` wird ergänzt. Der SQL-Entwurf prüft dafür die exakte bisherige ID, den Titel und den Kategorienstand und bricht bei fremden Änderungen ab. Bestehende Zutaten, Nährwerte und Zubereitungen werden dabei nicht verändert.
 
-## Reproduzierbarer Build und Einspielen 🧰
+## Importdateien prüfen und neu erzeugen
 
-Die neue Datendatei enthält Referenzbibliothek, Rezeptentwürfe, fertige App-Datensätze und Prüfsummenmetadaten. Bestehende private Rezepttexte oder Kontodaten werden nicht in den neuen Datensatz kopiert. Die Prüfung gegen die ursprünglichen 384 Titel ist nur als Anzahl und Hash hinterlegt.
+Die Lebensmittelreferenzen stehen in `data/food-references.json`. Rezeptentwürfe, fertige Datensätze und Einspieldateien gehören in ein privates Verzeichnis außerhalb des Projekts. Das Verzeichnis im Beispiel muss bereits bestehen.
 
 ```sh
-node scripts/build-recipe-expansion.mjs --check
-node tests/recipe-expansion.test.mjs
+node scripts/build-recipe-expansion.mjs --check --input /privat/import.json
+PRIVATE_RECIPE_FIXTURE=/privat/import.json node --test tests/recipe-expansion.test.mjs tests/recipe-search.test.mjs
+node scripts/build-recipe-expansion.mjs --blueprints /privat/entwuerfe.json --output /privat/neu.json --sql /privat/neu.sql
 ```
 
-Ohne `--check` erzeugt der Builder außerdem `/tmp/recipe-expansion-20261101.sql`. Der Entwurf fügt ausschließlich neue Zeilen ein, lässt IDs von der Datenbank vergeben und überspringt vorhandene kanonische Titel. Er führt keine Aktualisierung oder Löschung vorhandener Rezepte aus. Ein erneuter Import soll deshalb keine weiteren Kopien anlegen. Private SQL-Eingabedateien und die Liste alter Rezeptstände gehören nicht ins Repository.
-
-Mit `--legacy-stews /tmp/recipe-stew-backfill-rows.json` wird zusätzlich `/tmp/recipe-stew-backfill-20261101.sql` für die gesonderte Kategorienergänzung erstellt. Vor dem produktiven Einspielen werden Altbestands-Hashes aufgenommen; danach werden eingefügte Anzahl, Kategorien, Formate und Zutatenberechnungen aus der Datenbank erneut geprüft. Für die elf ausdrücklich zugeordneten Altgerichte darf ausschließlich die Kategorie samt automatisch geführter Version/Zeit abweichen.
+Die regulären Tests verwenden künstliche Prüfgerichte. Mit dem privaten Original prüft derselbe Test zusätzlich die damalige Verteilung und die Zutatenberechnung. Der Builder legt neue Ausgabedateien mit beschränkten Dateirechten an. Für die elf historischen Eintopf-Zuordnungen lassen sich `--legacy-stews` und `--stew-sql` mit privaten Pfaden kombinieren.

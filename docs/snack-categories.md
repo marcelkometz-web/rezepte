@@ -25,7 +25,7 @@ Quellen: [IRONMAXX Vanille](https://www.ironmaxx.de/products/flavour-drops-50ml-
 `scripts/build-snack-expansion.mjs` verarbeitet separat aufbewahrte Rezeptentwürfe, prüft sie gegen den aktuellen Bestand und erzeugt eine private Importdatei:
 
 ```sh
-node scripts/build-snack-expansion.mjs --input PRIVATE_BLUEPRINTS.json --existing PRIVATE_INVENTORY.json --output PRIVATE_RESULT.json
+node scripts/build-snack-expansion.mjs --input /privat/entwuerfe.json --existing /privat/bestand.json --output /privat/ergebnis.json
 ```
 
 Der SQL-Generator ergänzt ausschließlich neue Rezepte mit datenbankgenerierten IDs. Er verändert keine vorhandenen Rezepte, Freigaben oder Tabellen. Mengen, Referenzen, vollständige Rechenergebnisse und Standardportionen werden vor dem Import kontrolliert. Taxonomie, Navigation, Berechnung, Duplikaterkennung und sichere Tropfenverwendung sind durch Regressionstests abgedeckt; die Bedienung wird zusätzlich im Browser geprüft.

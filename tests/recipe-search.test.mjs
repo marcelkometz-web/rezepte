@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {loadRecipeFixture} from './fixtures/recipe-import.mjs';
 import {INGREDIENT_GROUPS,matches} from '../src/domain.mjs';
 
 const recipe = ingredients => ({title:'Familiengericht',zutaten_liste:ingredients});
@@ -123,7 +123,7 @@ test('search follows in-place ingredient mutations and never changes saved recip
 });
 
 test('curated recipes match exactly the paprika and chicken vegetable ingredients',async()=>{
-  const data=JSON.parse(await readFile(new URL('../data/recipe-expansion-20261101.json',import.meta.url),'utf8'));
+  const data=await loadRecipeFixture();
   const expected=query=>data.recipes.filter((row,index)=>{
     const refs=data.blueprints[index].ingredients.map(([ref])=>ref);
     return refs.some(ref=>[22,87].includes(ref))&&(query==='Paprika'||refs.includes(26));

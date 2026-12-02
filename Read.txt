@@ -188,9 +188,9 @@ Dann die angezeigten Angaben sichern und das Rezept neu laden.
 Fehlerhafte oder nicht abgeschlossene Speichervorgänge werden angezeigt.
 
 8. GEMINI UND OPENAI / CHATGPT
-Unter „Konto → KI-Zugänge“ verwaltet die Familienverwaltung die gemeinsamen
-API-Schlüssel für Google Gemini und OpenAI. Schlüssel ersetzen und speichern;
-ein gespeicherter Wert wird nicht wieder angezeigt. Die Schlüssel werden
+Unter „Konto → Geschützte KI-Zugänge“ öffnet die Familienverwaltung
+„KI-Zugänge in Zuhause verwalten“. Dort das aktuelle App-Passwort bestätigen,
+um einen Schlüssel für Google Gemini oder OpenAI zu speichern oder zu entfernen. Die Schlüssel werden
 serverseitig verschlüsselt verwaltet und nicht in Rezepten, Notizen,
 Sicherungen, URLs oder öffentlichem JavaScript gespeichert.
 
@@ -262,9 +262,10 @@ Die App zeigt eine grobe Phase: Menstruation, Follikelphase, Eisprung oder
 Lutealphase. „Passende Rezeptideen“ setzt einen zur Phase passenden
 Zutaten-Suchvorschlag. Dieser Vorschlag ist keine medizinische Empfehlung.
 
-Zyklusdaten bleiben ausschließlich lokal auf diesem Gerät. Sie werden nicht
-in Supabase gespeichert, im Forum veröffentlicht oder an KI-Dienste geschickt.
-Mit „Zyklusdaten auf diesem Gerät löschen“ lassen sie sich entfernen.
+Zyklusangaben werden auf diesem Gerät für das angemeldete Konto gespeichert.
+Angaben aus früheren Versionen hatten keine Kontozuordnung. Trage sie für
+dein Konto einmal neu ein. „Meine Zyklusdaten auf diesem Gerät löschen“
+entfernt die eigenen Angaben sowie alte Geräteangaben ohne Kontozuordnung.
 Die Berechnung ist keine zuverlässige Eisprungvorhersage und keine Verhütung.
 
 12. JAHRESZEITEN UND SPRÜCHE

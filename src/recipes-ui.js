@@ -10,6 +10,7 @@ import {createMealPairings} from './meal-pairings-ui.mjs';
 import {createPrivateImageCache} from './private-images.mjs';
 import {bakingInfo} from './snack-baking.mjs';
 import {permittedModels,aiRequestTimeout} from './ai-models.mjs';
+import {localCycleSettings} from './cycle-settings.mjs';
 export function createRecipeController(ctx){
  const {h,button:B,field:F,small:E,empty,formError,formAction:runFormAction,perform,notify,showDialog,dialog,getClient,getState,rerender,logout}=ctx;
  const state={recipes:[],notes:[],rights:[],canEdit:false,admin:false,loaded:false,loading:false,error:'',query:'',filter:'all',limit:24,userId:null,chat:[],channel:null,epoch:0};
@@ -130,9 +131,45 @@ export function createRecipeController(ctx){
   form.addEventListener('submit',e=>{e.preventDefault();formAction(form,async()=>{const data=formData(form);store.set('author',data.get('author'));await api('note-add',Object.fromEntries(data));input.querySelector('textarea').value='';delete form.dataset.dirty;await load();});});
   return h('div',{},panel('Gemeinsam nichts vergessen.',E('Notizen und Einkäufe sind für alle freigeschalteten Familienmitglieder gleich sichtbar.'),form),h('section',{class:'panel'},h('h2',{},'Eure Liste'),state.notes.length?state.notes.slice().reverse().map(note=>h('div',{class:'list-item '+(note.is_done?'done':'')},h('input',{type:'checkbox',checked:note.is_done===true,'aria-label':'Erledigt: '+note.content,onchange:e=>perform(async()=>{const checkbox=e.target;try{await api('note-toggle',{id:note.id,done:checkbox.checked});await load();}catch(error){if(checkbox.isConnected)checkbox.checked=note.is_done===true;throw error;}},e.target)}),h('div',{class:'list-content'},h('span',{},text(note.content)),h('small',{},note.author)),B('×',e=>perform(async()=>{if(!confirm('Diese Notiz löschen?'))return;await api('note-delete',{id:note.id});await load();},e.currentTarget),'icon-button',{'aria-label':'Notiz löschen'}))):E('Eure Einkaufsliste ist noch leer.')));
  }
- function cycle(){let start=store.get('cycleStart',null),length=store.get('cycleLength',28);if(!start)try{start=localStorage.getItem('gartenMuttiCycleStart');length=Number(localStorage.getItem('gartenMuttiCycleLen'))||28;}catch{}
-  const first=F('Erster Tag der letzten Periode','start',start||'',{type:'date',required:true,max:new Date().toLocaleDateString('en-CA')}),len=F('Zykluslänge in Tagen','length',length,{type:'number',min:18,max:45,required:true}),info=h('div'),form=h('form',{},E('Diese persönlichen Angaben bleiben nur auf diesem Gerät. Sie werden nicht an Supabase, das Forum oder die KI übertragen.'),h('div',{class:'form-grid'},first,len),h('button',{class:'button',type:'submit'},'Phase berechnen'),info,actions(B('Zyklusdaten auf diesem Gerät löschen',()=>{store.set('cycleStart',null);store.set('cycleLength',null);try{localStorage.removeItem('gartenMuttiCycleStart');localStorage.removeItem('gartenMuttiCycleLen');}catch{}dialog.close();notify('Zyklusdaten auf diesem Gerät gelöscht.');},'button secondary')));
-  const update=()=>{const data=formData(form),c=cycleInfo(data.get('start'),data.get('length'));if(!c){info.replaceChildren(E('Bitte ein gültiges Startdatum und eine Zykluslänge von 18–45 Tagen wählen.'));return;}store.set('cycleStart',data.get('start'));store.set('cycleLength',Number(data.get('length')));info.replaceChildren(h('div',{class:'panel'},h('p',{class:'eyebrow'},'UNGEFÄHRE ORIENTIERUNG'),h('h2',{},`${c.icon} ${c.name} · Tag ${c.day}`),h('p',{},c.hint),actions(B('Passende Rezeptideen',()=>{state.query=c.query;state.filter='all';dialog.close();go('overview');},'button secondary'))),E('Die Berechnung ist eine grobe Orientierung, keine Vorhersage des Eisprungs und keine Verhütungsmethode.'))};form.addEventListener('submit',e=>{e.preventDefault();update();});if(start)update();showDialog('Zyklus & Ernährung',form,{className:'recipe-dialog'});
+ function cycle() {
+  const account = p().user?.id, epoch = state.epoch;
+  if (!account) return;
+  const settings = localCycleSettings(account);
+  const current = () => p().user?.id === account && state.epoch === epoch;
+  const saved = settings.read();
+  const first = F('Erster Tag der letzten Periode','start',saved?.start || '',{type:'date',required:true,max:new Date().toLocaleDateString('en-CA')});
+  const length = F('Zykluslänge in Tagen','length',saved?.length || 28,{type:'number',min:18,max:45,required:true});
+  const info = h('div');
+  const form = h('form',{},
+   E('Die Angaben werden auf diesem Gerät für dein angemeldetes Konto gespeichert. Angaben aus einer älteren App-Version kannst du einmal neu eingeben.'),
+   h('div',{class:'form-grid'},first,length),h('button',{class:'button',type:'submit'},'Phase berechnen'),info,
+   actions(B('Meine Zyklusdaten auf diesem Gerät löschen',() => {
+    if (!current()) return;
+    if (!settings.remove()) { notify('Der Browser konnte die gespeicherten Angaben nicht löschen.',true); return; }
+    dialog.close();
+    notify('Deine Zyklusdaten und frühere Angaben ohne Kontozuordnung wurden auf diesem Gerät gelöscht.');
+   },'button secondary')),
+   E('Beim Löschen werden auch frühere Geräteangaben ohne Kontozuordnung entfernt.')
+  );
+  function showPhase(phase) {
+   info.replaceChildren(h('div',{class:'panel'},h('p',{class:'eyebrow'},'UNGEFÄHRE ORIENTIERUNG'),
+    h('h2',{},phase.icon+' '+phase.name+' · Tag '+phase.day),h('p',{},phase.hint),
+    actions(B('Passende Rezeptideen',() => {
+     if (!current()) return;
+     state.query=phase.query;state.filter='all';dialog.close();go('overview');
+    },'button secondary'))),
+    E('Die Berechnung ist eine grobe Orientierung, keine Vorhersage des Eisprungs und keine Verhütungsmethode.'));
+  }
+  form.addEventListener('submit',event => {
+   event.preventDefault();
+   if (!current()) return;
+   const data=formData(form), start=data.get('start'), days=Number(data.get('length')), phase=cycleInfo(start,days);
+   if (!phase) { info.replaceChildren(E('Bitte ein gültiges Startdatum und eine Zykluslänge von 18–45 Tagen wählen.')); return; }
+   showPhase(phase);
+   if (!settings.save(start,days)) info.append(E('Der Browser konnte deine Angaben nicht auf diesem Gerät speichern.'));
+  });
+  if (saved) showPhase(cycleInfo(saved.start,saved.length));
+  showDialog('Zyklus & Ernährung',form,{className:'recipe-dialog'});
  }
  function aiControls(){const chosen=ctx.currentAI(),caps=p().data.capabilities,options=v=>permittedModels(v,caps.models?.[v]),provider=select('KI-Anbieter','recipe-ai-provider',chosen.provider,[['gemini','Google Gemini'],['openai','OpenAI / ChatGPT']],v=>{const models=provider.parentElement?.querySelector('[data-ai-model]');if(models)models.replaceChildren(...options(v).map(id=>h('option',{value:id},id)));}),model=select('Modell','recipe-ai-model',chosen.model,options(chosen.provider).map(id=>[id,id]),()=>{});model.querySelector('select').dataset.aiModel='';provider.querySelector('select').name='ai_provider';model.querySelector('select').name='ai_model';const effort=select('Antworttiefe','recipe-ai-effort',store.get('effort','medium'),[['low','Kurz'],['medium','Ausgewogen'],['high','Ausführlich']],v=>store.set('effort',v));effort.querySelector('select').name='effort';return h('div',{class:'form-grid'},provider,model,effort,E('Gemini 4 Carbon kann mehr Denktokens verbrauchen und länger brauchen. Für Alltagsfragen ist Flash meist sparsamer.'));}
  async function ai(input,form){const fd=formData(form),provider=fd.get('ai_provider'),model=fd.get('ai_model');if(!model)throw Error('Für diesen Anbieter ist noch kein Modell freigegeben.');const r=await client().functions.invoke('recipes-ai',{body:{...input,provider,model,effort:fd.get('effort')||'medium',consent:true},timeout:aiRequestTimeout(provider,model)});if(r.error){let message='Die KI ist derzeit nicht erreichbar.';try{message=(await r.error.context.json()).error||message;}catch{}throw Error(message);}return r.data;}

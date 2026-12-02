@@ -18,3 +18,4 @@ playwright-report/
 
 # Private Rezeptimporte und Sicherungen gehören nicht in das öffentliche Repository
 private-imports/
+recipe-expansion-20261101.json

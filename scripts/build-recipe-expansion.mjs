@@ -1,4 +1,5 @@
-import{readFile,writeFile,mkdir}from'node:fs/promises';
+import{readFile}from'node:fs/promises';
+import {writePrivateImport} from './private-import-file.mjs';
 import{createHash}from'node:crypto';
 import{fileURLToPath}from'node:url';
 import{resolve}from'node:path';
@@ -7,7 +8,6 @@ import{roundedNutrition,basisIngredientText,NUTRIENTS}from'../src/nutrition-calc
 
 export const BATCH='recipe-expansion-20261101';
 export const COURSE_COUNTS=Object.freeze({fruehstueck:40,mittag:50,abend:40,salate:35,dessert:35,eintoepfe:20});
-export const DATA_URL=new URL('../data/recipe-expansion-20261101.json',import.meta.url);
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const stripAdjectives='low[ -]*carb|high[ -]*protein|protein|cremig(?:er|es|e)?|leicht(?:er|es|e)?|knusprig(?:er|es|e)?|saftig(?:er|es|e)?|gesund(?:er|es|e)?|fitness|power';
 export function titleKey(value){return String(value||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(new RegExp(stripAdjectives,'g'),'').replace(/[^a-z0-9]/g,'');}
@@ -16,7 +16,13 @@ const fish=new Set([18,32,45,77,90,95,109]),meat=new Set([26,74,79,80,94]);
 const herbIndices=new Set([3,31,37,43,49,63,66,70,92,93,98,101,104,107,113,117,118]);
 const allergenGroups=[['Milch',[42,47,51,56,60,61,67,100]],['Ei',[13,111]],['Fisch',[18,32,45,77,90,95,109]],['Krebstiere',[19]],['Soja',[12,57,62,96,101]],['glutenhaltiges Getreide',[69,81,82,97,114]],['Hafer – Glutenkennzeichnung prüfen',[24,25]],['Erdnuss',[16]],['Schalenfrüchte',[52,73,112]],['Sesam',[99,108]],['Sellerie',[38]],['Senf',[98]]];
 const descriptiveMethod={cold:'Ein kalt angerichtetes Gericht mit frischen Komponenten',pan:'In der Pfanne zubereitet, mit dem gesamten angegebenen Gemüse',oven:'Im Ofen gegart und mit den angegebenen Beilagen als eine Portion serviert',simmer:'Sanft im Topf gegart; die Zutatenmengen gelten für eine Portion',frozen:'Ein gekühltes Dessert zum Vorbereiten; Gefrier- und Antauzeiten beachten'};
-const clearStewTitles=new Set(['Möhren-Linsentopf mit körnigem Frischkäse','Tomaten-Graupentopf mit Putenwürfeln','Artischocken-Bohnen-Ragout mit Seitan','Erbsen-Kohlrabi-Topf mit Tofu und Miso']);
+// Historic classification of four records in the private import.
+const extraStewTitleHashes = new Set([
+ '61fc82ecb211a7a815698602ed1101dd1ae4bd0d424cb8fdc3d54889c96d6844',
+ 'b08d363dcae5dd9cacf12246902975a9a466461cfd4cf859b0e06a3064a9f29f',
+ '86ffa07b3db863c7d5b61de631d8a6a4174313fb626c165005bdb147bce9e573',
+ '3f1d82f356d722a4b74418d6388794b584017687b2dfa371e463eda4f5d1e3a1',
+]);
 export function coreIngredientKey(blueprint){return blueprint.ingredients.map(([i])=>i).filter(i=>!herbIndices.has(i)).sort((a,b)=>a-b).join(',');}
 function requireBlueprint(value,references){
  if(!value||!Object.hasOwn(COURSE_COUNTS,value.course)||typeof value.title!=='string'||!value.title.trim()||value.title.length>250)throw Error('Invalid recipe blueprint/title');
@@ -37,7 +43,7 @@ function recipeFromBlueprint(value,references,index){
  const dessert=value.course==='dessert';
  if(values.kcal===null||values.prot===null||values.kcal<(dessert?100:250)||values.kcal>(dessert?300:650)||!dessert&&(values.prot<25||values.prot>50))throw Error('Portion outside curation range: '+value.title);
  const tags=value.course==='eintoepfe'?['mittag','abend','eintoepfe']:value.course==='salate'?['mittag','abend','salate']:[value.course];
- if(clearStewTitles.has(value.title)&&!tags.includes('eintoepfe'))tags.push('eintoepfe');
+ if(extraStewTitleHashes.has(sha(value.title))&&!tags.includes('eintoepfe'))tags.push('eintoepfe');
  tags.push('kalorienbewusst','ohne_haushaltszucker','zutatenberechnet');if(values.prot!==null&&values.prot>=25)tags.push('highprotein');if(values.kh!==null&&values.kh<=30)tags.push('lowcarb');
  if(![...used].some(i=>animal.has(i)))tags.push('pflanzlich');
  const basis={kind:'ingredient-nutrition-v1',portions:1,ingredients,extras:[],batch:BATCH,curation:{course:value.course,method:value.method,timeMinutes:value.timeMinutes,index:index+1}};
@@ -88,13 +94,24 @@ export function stewRetagSQL(rows){
  return`-- Curated ${data.length} existing chunky stews/chili/goulash. No pureed cream soups.\n-- Only category may change; old title/category guards abort on unrelated edits.\nbegin;\ncreate temp table stew_retag_input(id bigint,title text,old_category text,new_category text)on commit drop;\ninsert into stew_retag_input values\n${values};\ndo $guard$begin\n if exists(select 1 from stew_retag_input i left join public."Rezepte" r on r.id=i.id where r.id is null or r.title is distinct from i.title or(r.category is distinct from i.old_category and r.category is distinct from i.new_category))then raise exception 'A curated recipe changed; review the stew retag again';end if;\nend$guard$;\nupdate public."Rezepte" r set category=i.new_category from stew_retag_input i where r.id=i.id and r.category is not distinct from i.old_category and r.category is distinct from i.new_category returning r.id,r.title;\ncommit;\n`;
 }
 async function main(){
- const args=process.argv.slice(2),get=flag=>{const i=args.indexOf(flag);return i<0?null:args[i+1];},check=args.includes('--check');let source;
- if(get('--references')&&get('--blueprints'))source={referenceLibrary:JSON.parse(await readFile(get('--references'),'utf8')),blueprints:JSON.parse(await readFile(get('--blueprints'),'utf8'))};else source=JSON.parse(await readFile(DATA_URL,'utf8'));
+ const args=process.argv.slice(2),get=flag=>{const i=args.indexOf(flag);return i<0?null:args[i+1];},check=args.includes('--check');
+ const readJSON=async path=>JSON.parse(await readFile(path,'utf8'));
+ let source;
+ if(get('--input')) {
+  source=await readJSON(get('--input'));
+ } else if(get('--blueprints')&&!check) {
+  const references=get('--references')?await readJSON(get('--references')):(await readJSON(new URL('../data/food-references.json',import.meta.url))).foods;
+  source={referenceLibrary:references,blueprints:await readJSON(get('--blueprints'))};
+ } else {
+  throw Error('Eine private Datei mit --input angeben, für neue Importe --blueprints und --output.');
+ }
  const oldTitles=get('--existing-titles')?JSON.parse(await readFile(get('--existing-titles'),'utf8')):[],expansion=buildExpansion(source.referenceLibrary,source.blueprints,{existingTitles:oldTitles,existingTitleCheck:source.existingTitleCheck});
  if(check){if(JSON.stringify(expansion)!==JSON.stringify(source))throw Error('Dataset differs from its checked reproducible build');console.log('PASS reproducible 220-recipe dataset, nutrition and title/core uniqueness');return;}
- await mkdir(new URL('../data/',import.meta.url),{recursive:true});await writeFile(DATA_URL,JSON.stringify(expansion,null,2)+'\n');
- const sqlFile=get('--sql')||'/tmp/recipe-expansion-20261101.sql';await writeFile(sqlFile,expansionSQL(expansion));
- if(get('--legacy-stews'))await writeFile('/tmp/recipe-stew-backfill-20261101.sql',stewRetagSQL(JSON.parse(await readFile(get('--legacy-stews'),'utf8'))));
- console.log(JSON.stringify({batch:BATCH,...expansion.audit,sqlFile},null,2));
+ if(!get('--output'))throw Error('Für den Import ein neues privates Ausgabeziel mit --output angeben.');
+ if(get('--legacy-stews')&&!get('--stew-sql'))throw Error('Für die Kategorienänderungen ein privates Ziel mit --stew-sql angeben.');
+ await writePrivateImport(get('--output'),JSON.stringify(expansion,null,2)+'\n');
+ if(get('--sql'))await writePrivateImport(get('--sql'),expansionSQL(expansion));
+ if(get('--legacy-stews'))await writePrivateImport(get('--stew-sql'),stewRetagSQL(await readJSON(get('--legacy-stews'))));
+ console.log(JSON.stringify({batch:BATCH,...expansion.audit},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error.message);process.exitCode=1;});

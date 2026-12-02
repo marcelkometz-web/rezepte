@@ -1,0 +1,2791 @@
+{
+  "attribution": "MRI (2025), Bundeslebensmittelschlüssel 4.0, DOI 10.25826/Data20251217-134202-0, CC BY 4.0. Selected spice references: USDA FoodData Central SR Legacy (Public Domain). See NUTRITION.md and the original code/qualifiers per ingredient.",
+  "foods": [
+    {
+      "label": "Apfel, roh, ohne Kerngehäuse",
+      "per100": {
+        "kh": 11.7,
+        "fat": 0.5,
+        "kcal": 58,
+        "prot": 0.424,
+        "salt": 0.002,
+        "fiber": 2.275,
+        "sugar": 10.487,
+        "sat_fat": 0.201
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F110100",
+        "food": "Apfel roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Artischocken, Konserve, abgetropft",
+      "per100": {
+        "kh": 2.3,
+        "fat": 0.122,
+        "kcal": 44,
+        "prot": 2.424,
+        "salt": 0.592,
+        "fiber": 11.641,
+        "sugar": 2.15,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G410902",
+        "food": "Artischocke Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Avocadofruchtfleisch, roh",
+      "per100": {
+        "kh": 1.37,
+        "fat": 12.5,
+        "kcal": 132,
+        "prot": 1.37,
+        "salt": 0.012,
+        "fiber": 4.1,
+        "sugar": 1.37,
+        "sat_fat": 2.589
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F502100",
+        "food": "Avocado roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Basilikum, frisch",
+      "per100": {
+        "kh": 0.31,
+        "fat": 0.64,
+        "kcal": 23,
+        "prot": 3.15,
+        "salt": 0.01,
+        "fiber": 1.6,
+        "sugar": 0.31,
+        "sat_fat": 0.041
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G061000",
+        "food": "Basilikum roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Blattsalat, roh",
+      "per100": {
+        "kh": 1.7,
+        "fat": 0.22,
+        "kcal": 18,
+        "prot": 1.5,
+        "salt": 0.078,
+        "fiber": 1.4,
+        "sugar": 1.7,
+        "sat_fat": 0.038
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G105100",
+        "food": "Kopfsalat roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Blumenkohl, roh, geputzt",
+      "per100": {
+        "kh": 5.33,
+        "fat": 0.28,
+        "kcal": 35,
+        "prot": 2.424,
+        "salt": 0.03,
+        "fiber": 2.9,
+        "sugar": 2.16,
+        "sat_fat": 0.042
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G311100",
+        "food": "Blumenkohl roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Brokkoli, roh, geputzt",
+      "per100": {
+        "kh": 2.3,
+        "fat": 0.5967,
+        "kcal": 35,
+        "prot": 3.622,
+        "salt": 0.065,
+        "fiber": 3,
+        "sugar": 1.38,
+        "sat_fat": 0.1189
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G312100",
+        "food": "Broccoli roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Brombeeren, roh",
+      "per100": {
+        "kh": 10.2,
+        "fat": 0.2,
+        "kcal": 49,
+        "prot": 1.3,
+        "salt": 0.002,
+        "fiber": 3.2,
+        "sugar": 5.4,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F303100",
+        "food": "Brombeere roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Buchweizen, trocken",
+      "per100": {
+        "kh": 61.86,
+        "fat": 3.13,
+        "kcal": 339,
+        "prot": 13.05,
+        "salt": 0.0008,
+        "fiber": 5.53,
+        "sugar": 1.05096,
+        "sat_fat": 0.534
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C322000",
+        "food": "Buchweizen roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Buchweizenmehl",
+      "per100": {
+        "kh": 65.08,
+        "fat": 3.12,
+        "kcal": 350,
+        "prot": 12.52,
+        "salt": 0.0008,
+        "fiber": 5.91,
+        "sugar": 1.0183,
+        "sat_fat": 0.501
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C424000",
+        "food": "Buchweizen Mehl",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Champignons, roh, geputzt",
+      "per100": {
+        "kh": 2.9,
+        "fat": 0.274,
+        "kcal": 28,
+        "prot": 3.66,
+        "salt": 0.10332,
+        "fiber": 1.9,
+        "sugar": 0.2,
+        "sat_fat": 0.0482
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "K701100",
+        "food": "Champignon roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Chiasamen",
+      "per100": {
+        "kh": 3.66,
+        "fat": 32.79,
+        "kcal": 479,
+        "prot": 22.11,
+        "salt": 0.0008,
+        "fiber": 40.23,
+        "sugar": 0.4732,
+        "sat_fat": 3.54
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H480100",
+        "food": "Chia-Samen",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Edamame ohne Schote, roh gewogen",
+      "per100": {
+        "kh": 6.2,
+        "fat": 6.8,
+        "kcal": 146,
+        "prot": 13,
+        "salt": 0.038,
+        "fiber": 4.2,
+        "sugar": 1.3,
+        "sat_fat": 0.79
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G750100",
+        "food": "Sojabohne unreif (Edamame) roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Eiweiß ohne Schale, roh (30 g ≈ 1 Eiweiß)",
+      "per100": {
+        "kh": 0.41,
+        "fat": 0.03,
+        "kcal": 42,
+        "prot": 9.9,
+        "salt": 0.462,
+        "fiber": 0,
+        "sugar": 0.41,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "E113100",
+        "food": "Hühnerei Eiklar, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Erbsen, tiefgekühlt, ungegart gewogen",
+      "per100": {
+        "kh": 10,
+        "fat": 0.7,
+        "kcal": 77,
+        "prot": 4.9,
+        "salt": 0.01,
+        "fiber": 5.3,
+        "sugar": 5.4,
+        "sat_fat": 0.145
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G760200",
+        "food": "Erbse grün, tiefgefroren",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Erdbeeren, roh",
+      "per100": {
+        "kh": 5.917,
+        "fat": 0.4,
+        "kcal": 38,
+        "prot": 0.82,
+        "salt": 0.002,
+        "fiber": 2,
+        "sugar": 5.857,
+        "sat_fat": 0.0313
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F301100",
+        "food": "Erdbeere roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Erdnussmus pur, ohne Zuckerzusatz",
+      "per100": {
+        "kh": 9.9,
+        "fat": 49.7,
+        "kcal": 620,
+        "prot": 29,
+        "salt": 0.008,
+        "fiber": 8.4,
+        "sugar": 4.9,
+        "sat_fat": 7.7
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H110800",
+        "food": "Erdnussmus",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Fenchel, roh, geputzt",
+      "per100": {
+        "kh": 3.43,
+        "fat": 0.2,
+        "kcal": 27,
+        "prot": 1.4,
+        "salt": 0.068,
+        "fiber": 3.3,
+        "sugar": 2.97,
+        "sat_fat": 0.044
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G430100",
+        "food": "Gemüsefenchel roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Forellenfilet, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 6.47,
+        "kcal": 136,
+        "prot": 18.96,
+        "salt": 0.1098,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 1.081
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T422112",
+        "food": "Forelle/Regenbogenforellen-Filet mit Haut, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Garnelen, roh, geschält",
+      "per100": {
+        "kh": 0,
+        "fat": 1.44,
+        "kcal": 87,
+        "prot": 18.6,
+        "salt": 0.365,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.31794
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T753100",
+        "food": "Garnele/Granat/Krabbe, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Grüne Bohnen, roh, geputzt",
+      "per100": {
+        "kh": 3.4,
+        "fat": 0.24,
+        "kcal": 28,
+        "prot": 2.238,
+        "salt": 0.00495,
+        "fiber": 1.89,
+        "sugar": 2.26,
+        "sat_fat": 0.071
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G710100",
+        "food": "Bohne grün, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Grüne Oliven in Lake, abgetropft",
+      "per100": {
+        "kh": 0,
+        "fat": 13.55,
+        "kcal": 132,
+        "prot": 1.21,
+        "salt": 4.232,
+        "fiber": 2.36,
+        "sugar": 0,
+        "sat_fat": 2.35
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H510802",
+        "food": "Oliven grün, gesäuert, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Grüne Paprika, roh, geputzt",
+      "per100": {
+        "kh": 6.88,
+        "fat": 0.24,
+        "kcal": 38,
+        "prot": 1.08,
+        "salt": 0.012,
+        "fiber": 2,
+        "sugar": 6.51,
+        "sat_fat": 0.061
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G541100",
+        "food": "Gemüsepaprika grün, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Gurke, roh",
+      "per100": {
+        "kh": 1.97,
+        "fat": 0.2,
+        "kcal": 16,
+        "prot": 1.062,
+        "salt": 0.008,
+        "fiber": 0.9,
+        "sugar": 1.97,
+        "sat_fat": 0.067
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G520100",
+        "food": "Gurke roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Haferflocken",
+      "per100": {
+        "kh": 53.3,
+        "fat": 6.65,
+        "kcal": 348,
+        "prot": 13.22,
+        "salt": 0.00495,
+        "fiber": 10.983,
+        "sugar": 0.74,
+        "sat_fat": 1.34
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C133000",
+        "food": "Hafer Flocken",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Haferkleie",
+      "per100": {
+        "kh": 53.3,
+        "fat": 7.7,
+        "kcal": 371,
+        "prot": 15.6,
+        "salt": 0.00495,
+        "fiber": 12.9,
+        "sugar": 0.74,
+        "sat_fat": 1.5
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C138000",
+        "food": "Hafer Kleie",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Hähnchenbrust ohne Haut, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 1.81,
+        "kcal": 109,
+        "prot": 23.25,
+        "salt": 0.128,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.41
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "V416100",
+        "food": "Hähnchen Brustfilet, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Heidelbeeren, roh oder ungesüßt aufgetaut",
+      "per100": {
+        "kh": 9.7,
+        "fat": 0.6,
+        "kcal": 61,
+        "prot": 0.5,
+        "salt": 0.005,
+        "fiber": 4.9,
+        "sugar": 9.7,
+        "sat_fat": 0.0558
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F304100",
+        "food": "Heidelbeere roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Himbeeren, roh oder ungesüßt aufgetaut",
+      "per100": {
+        "kh": 5.2,
+        "fat": 0.3,
+        "kcal": 43,
+        "prot": 1,
+        "salt": 0.0012,
+        "fiber": 4.7,
+        "sugar": 5.2,
+        "sat_fat": 0.0101
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F302100",
+        "food": "Himbeere roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Hirse, trocken",
+      "per100": {
+        "kh": 67.6,
+        "fat": 3.13,
+        "kcal": 352,
+        "prot": 11.79,
+        "salt": 0.001,
+        "fiber": 3.3,
+        "sugar": 0.55507,
+        "sat_fat": 0.608
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C332000",
+        "food": "Hirse roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Hokkaidokürbis, roh, geputzt",
+      "per100": {
+        "kh": 5.298,
+        "fat": 0.2,
+        "kcal": 30,
+        "prot": 1.4,
+        "salt": 0.018,
+        "fiber": 0.78,
+        "sugar": 4.59,
+        "sat_fat": 0.047
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G581000",
+        "food": "Kürbis Hokkaido (C. maxima) roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Ingwer, frisch",
+      "per100": {
+        "kh": 6.8,
+        "fat": 0.75,
+        "kcal": 48,
+        "prot": 1.92,
+        "salt": 0.03,
+        "fiber": 1.9,
+        "sugar": 0.53,
+        "sat_fat": 0.2
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R211200",
+        "food": "Ingwer/Ingwerwurzel, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kabeljaufilet, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 0.84,
+        "kcal": 79,
+        "prot": 17.8,
+        "salt": 0.18,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.19
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T204100",
+        "food": "Dorsch/Kabeljau, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kakaopulver, stark entölt, ungesüßt",
+      "per100": {
+        "kh": 12.3,
+        "fat": 11.2,
+        "kcal": 311,
+        "prot": 25.503,
+        "salt": 0.822,
+        "fiber": 29.688,
+        "sugar": 1.015,
+        "sat_fat": 6.9
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "S713000",
+        "food": "Kakaopulver stark entölt",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kichererbsen, Konserve, abgetropft",
+      "per100": {
+        "kh": 15.5,
+        "fat": 2.7,
+        "kcal": 136,
+        "prot": 7.5,
+        "salt": 0.562,
+        "fiber": 9.8,
+        "sugar": 1.2,
+        "sat_fat": 0.363
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H720902",
+        "food": "Kichererbse reif, Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kichererbsenmehl",
+      "per100": {
+        "kh": 39.6,
+        "fat": 5.8,
+        "kcal": 322,
+        "prot": 20.043,
+        "salt": 0.058,
+        "fiber": 15.4,
+        "sugar": 2.411,
+        "sat_fat": 0.5
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H720400",
+        "food": "Kichererbsenmehl",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kidneybohnen, Konserve, abgetropft",
+      "per100": {
+        "kh": 15.1,
+        "fat": 1,
+        "kcal": 128,
+        "prot": 8.5,
+        "salt": 0.6228,
+        "fiber": 11.23,
+        "sugar": 0.9,
+        "sat_fat": 0.051
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H742902",
+        "food": "Kidneybohne reif, Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Knoblauch, roh, geschält",
+      "per100": {
+        "kh": 3,
+        "fat": 0.42,
+        "kcal": 97,
+        "prot": 6.05,
+        "salt": 0.0196695,
+        "fiber": 28.297,
+        "sugar": 2,
+        "sat_fat": 0.063
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G490100",
+        "food": "Knoblauch roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Knollensellerie, roh, geputzt",
+      "per100": {
+        "kh": 2.77,
+        "fat": 0.33,
+        "kcal": 30,
+        "prot": 1.55,
+        "salt": 0.192,
+        "fiber": 4.2,
+        "sugar": 2.11,
+        "sat_fat": 0.066
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G660100",
+        "food": "Knollensellerie roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kohlrabi, roh, geputzt",
+      "per100": {
+        "kh": 3.88,
+        "fat": 0.16,
+        "kcal": 28,
+        "prot": 1.94,
+        "salt": 0.05,
+        "fiber": 1.5,
+        "sugar": 3.704,
+        "sat_fat": 0.028
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G331100",
+        "food": "Kohlrabi roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kokosmilch, ungesüßt",
+      "per100": {
+        "kh": 2.1,
+        "fat": 21.9,
+        "kcal": 227,
+        "prot": 2.774,
+        "salt": 0.055,
+        "fiber": 4.9979,
+        "sugar": 2.1,
+        "sat_fat": 19.104
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H154000",
+        "food": "Kokosmilch/Kokosnussmilch",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kokosraspel, ungesüßt",
+      "per100": {
+        "kh": 7.8,
+        "fat": 65.2,
+        "kcal": 676,
+        "prot": 7.38,
+        "salt": 0.0502,
+        "fiber": 14.8,
+        "sugar": 7.1,
+        "sat_fat": 61.637
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H150400",
+        "food": "Kokos Fruchtfleisch, geraspelt, getrocknet",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Körniger Frischkäse unter 10 % Fett i. Tr.",
+      "per100": {
+        "kh": 3,
+        "fat": 1.2,
+        "kcal": 73,
+        "prot": 11.8,
+        "salt": 0.5,
+        "fiber": 0,
+        "sugar": 3,
+        "sat_fat": 0.771
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M711100",
+        "food": "Körniger Frischkäse < 10 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Kreuzkümmel, gemahlen",
+      "per100": {
+        "kh": 33.7,
+        "fat": 22.3,
+        "kcal": 375,
+        "prot": 17.8,
+        "salt": 0.42,
+        "fiber": 10.5,
+        "sugar": 2.25,
+        "sat_fat": 1.54
+      },
+      "source": {
+        "url": "https://fdc.nal.usda.gov/food-details/170923/nutrients",
+        "code": "170923",
+        "food": "Spices, cumin seed",
+        "kind": "usda-sr-legacy",
+        "name": "USDA FoodData Central · SR Legacy",
+        "method": "Verfügbare Kohlenhydrate angenähert als Gesamtkohlenhydrate minus Ballaststoffe; Salz = Natrium × 2,5.",
+        "license": "Public domain"
+      }
+    },
+    {
+      "label": "Kürbiskerne",
+      "per100": {
+        "kh": 2.81,
+        "fat": 46.34,
+        "kcal": 588,
+        "prot": 35.49,
+        "salt": 0.0692,
+        "fiber": 8.66,
+        "sugar": 1.34,
+        "sat_fat": 7.692
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H310100",
+        "food": "Kürbiskern",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Lachsfilet, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 11.2,
+        "kcal": 180,
+        "prot": 19.9,
+        "salt": 0.0798,
+        "fiber": null,
+        "sugar": 0,
+        "sat_fat": 2.398
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T410100",
+        "food": "Lachs roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {
+          "fiber": "<LOD"
+        }
+      }
+    },
+    {
+      "label": "Lauch, roh, geputzt",
+      "per100": {
+        "kh": 5,
+        "fat": 0.25,
+        "kcal": 36,
+        "prot": 2.14,
+        "salt": 0.0012,
+        "fiber": 2.2,
+        "sugar": 3.8,
+        "sat_fat": 0.044
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G470100",
+        "food": "Porree/Lauch, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Leichter Schafskäse in Salzlake, 20 % Fett i. Tr.",
+      "per100": {
+        "kh": 0,
+        "fat": 9,
+        "kcal": 161,
+        "prot": 18.846,
+        "salt": 2.875,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 6.5
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M3A4300",
+        "food": "Salzlakenkäse aus Schafmilch, mind. 20 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Leinsamen, geschrotet",
+      "per100": {
+        "kh": 1.7,
+        "fat": 36.5,
+        "kcal": 468,
+        "prot": 22.27,
+        "salt": 0.142,
+        "fiber": 21.565,
+        "sugar": 1.21,
+        "sat_fat": 3.597
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H410400",
+        "food": "Leinsamen geschrotet",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Limettensaft, frisch",
+      "per100": {
+        "kh": 1.52,
+        "fat": 0.2,
+        "kcal": 24,
+        "prot": 0.45,
+        "salt": 0.0048,
+        "fiber": 0.129,
+        "sugar": 1.52,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F602600",
+        "food": "Limettensaft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Linsen, gekocht",
+      "per100": {
+        "kh": 15.5,
+        "fat": 0.7,
+        "kcal": 119,
+        "prot": 9.083,
+        "salt": 0.0012,
+        "fiber": 7.23,
+        "sugar": 0.5,
+        "sat_fat": 0.1
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H730132",
+        "food": "Linse reif, gekocht",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Magerquark natur",
+      "per100": {
+        "kh": 3.68,
+        "fat": 0.18,
+        "kcal": 66,
+        "prot": 11.85,
+        "salt": 0.084,
+        "fiber": 0,
+        "sugar": 3.68,
+        "sat_fat": 0.114
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M713100",
+        "food": "Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Mandeln",
+      "per100": {
+        "kh": 3.87,
+        "fat": 46.6,
+        "kcal": 544,
+        "prot": 22.333,
+        "salt": 0.00518,
+        "fiber": 10,
+        "sugar": 3.634,
+        "sat_fat": 4.01
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H210100",
+        "food": "Mandel süß",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Mangofruchtfleisch, roh",
+      "per100": {
+        "kh": 12,
+        "fat": 0.45,
+        "kcal": 60,
+        "prot": 0.7,
+        "salt": 0.022,
+        "fiber": 1.7,
+        "sugar": 11,
+        "sat_fat": 0.101
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F516100",
+        "food": "Mango roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Mangold, roh, geputzt",
+      "per100": {
+        "kh": 0.872,
+        "fat": 0.28,
+        "kcal": 17,
+        "prot": 1.85,
+        "salt": 0.5422,
+        "fiber": 1.8,
+        "sugar": 0.69,
+        "sat_fat": 0.028
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G230100",
+        "food": "Mangold roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Meerrettich, frisch",
+      "per100": {
+        "kh": 11.67,
+        "fat": 0.3,
+        "kcal": 84,
+        "prot": 5.875,
+        "salt": 0.022,
+        "fiber": 4.287,
+        "sugar": 8.25,
+        "sat_fat": 0.048
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G630100",
+        "food": "Meerrettich roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Milch 1,5 % Fett",
+      "per100": {
+        "kh": 3.86,
+        "fat": 1.54,
+        "kcal": 44,
+        "prot": 3.49,
+        "salt": 0.088,
+        "fiber": 0,
+        "sugar": 3.86,
+        "sat_fat": 1.012
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M111200",
+        "food": "Milch fettarm, frisch, 1,5 % Fett, pasteurisiert",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Misopaste",
+      "per100": {
+        "kh": 6.2,
+        "fat": 10.5,
+        "kcal": 174,
+        "prot": 10.6,
+        "salt": 10.75,
+        "fiber": 6,
+        "sugar": 6.2,
+        "sat_fat": 1.6
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H862200",
+        "food": "Miso/Sojabohnenpaste",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Mohn, gemahlen",
+      "per100": {
+        "kh": 2.99,
+        "fat": 42.2,
+        "kcal": 521,
+        "prot": 23.821,
+        "salt": 0.052,
+        "fiber": 17.159,
+        "sugar": 2.99,
+        "sat_fat": 4.8
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H450400",
+        "food": "Mohn gemahlen",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Möhre, roh, geputzt",
+      "per100": {
+        "kh": 6.471,
+        "fat": 0.4,
+        "kcal": 40,
+        "prot": 0.84,
+        "salt": 0.0568,
+        "fiber": 2.9,
+        "sugar": 6.37,
+        "sat_fat": 0.093
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G620100",
+        "food": "Karotte/Möhre, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Mozzarella light, unter 10 % Fett i. Tr.",
+      "per100": {
+        "kh": 0,
+        "fat": 8.5,
+        "kcal": 158,
+        "prot": 19.912,
+        "salt": 0.542,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 5.7
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M0A1000",
+        "food": "Mozzarella mind. 20 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Naturjoghurt 1,5–1,8 % Fett",
+      "per100": {
+        "kh": 6.046,
+        "fat": 1.6,
+        "kcal": 62,
+        "prot": 5.035,
+        "salt": 0.142,
+        "fiber": 0,
+        "sugar": 5.773,
+        "sat_fat": 0.92
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M141200",
+        "food": "Joghurt fettarm, mind. 1,5 % bis max. 1,8 % Fett",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Naturtofu",
+      "per100": {
+        "kh": 0,
+        "fat": 5.63,
+        "kcal": 115,
+        "prot": 15.51,
+        "salt": 0.032,
+        "fiber": 1.3,
+        "sugar": 0,
+        "sat_fat": 0.924
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H861000",
+        "food": "Tofu",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Olivenöl",
+      "per100": {
+        "kh": 0,
+        "fat": 99.9,
+        "kcal": 899,
+        "prot": 0,
+        "salt": 0.00372,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 12
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "Q120000",
+        "food": "Olivenöl",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Orange, Fruchtfleisch",
+      "per100": {
+        "kh": 8.85,
+        "fat": 0.2,
+        "kcal": 49,
+        "prot": 1,
+        "salt": 0.005,
+        "fiber": 2.2,
+        "sugar": 8.85,
+        "sat_fat": 0.0278
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F603100",
+        "food": "Orange roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Pak Choi, roh, geputzt",
+      "per100": {
+        "kh": 1,
+        "fat": 0.2,
+        "kcal": 16,
+        "prot": 1.8,
+        "salt": 0.032,
+        "fiber": 1.7,
+        "sugar": 0.8,
+        "sat_fat": 0.012
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G324100",
+        "food": "Pak Choi roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Paprikapulver, edelsüß",
+      "per100": {
+        "kh": 19.1,
+        "fat": 12.9,
+        "kcal": 282,
+        "prot": 14.1,
+        "salt": 0.17,
+        "fiber": 34.9,
+        "sugar": 10.3,
+        "sat_fat": 2.14
+      },
+      "source": {
+        "url": "https://fdc.nal.usda.gov/food-details/171329/nutrients",
+        "code": "171329",
+        "food": "Spices, paprika",
+        "kind": "usda-sr-legacy",
+        "name": "USDA FoodData Central · SR Legacy",
+        "method": "Verfügbare Kohlenhydrate angenähert als Gesamtkohlenhydrate minus Ballaststoffe; Salz = Natrium × 2,5.",
+        "license": "Public domain"
+      }
+    },
+    {
+      "label": "Parmesan",
+      "per100": {
+        "kh": 0.056,
+        "fat": 27.43,
+        "kcal": 391,
+        "prot": 35.6,
+        "salt": 1.668,
+        "fiber": 0,
+        "sugar": 0.056,
+        "sat_fat": 17.826
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M306400",
+        "food": "Parmesan mind. 30 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Passierte Tomaten ohne Zuckerzusatz",
+      "per100": {
+        "kh": 3.94,
+        "fat": 0.1,
+        "kcal": 29,
+        "prot": 1.18,
+        "salt": 0.31072,
+        "fiber": 1.81,
+        "sugar": 3.6,
+        "sat_fat": 0.02
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R161200",
+        "food": "Tomaten passiert/Tomatenpüree",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Perlgraupen, trocken",
+      "per100": {
+        "kh": 62.6,
+        "fat": 1.36,
+        "kcal": 313,
+        "prot": 10.399,
+        "salt": 0.012,
+        "fiber": 4.6,
+        "sugar": 1.71,
+        "sat_fat": 0.343
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C148000",
+        "food": "Gerste Graupen",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Petersilie, frisch",
+      "per100": {
+        "kh": 1.31,
+        "fat": 0.36,
+        "kcal": 33,
+        "prot": 4.088,
+        "salt": 0.3138,
+        "fiber": 4.25,
+        "sugar": 0.85,
+        "sat_fat": 0.043
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G250100",
+        "food": "Petersilienblatt roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Pfirsich, roh, entsteint",
+      "per100": {
+        "kh": 8.02,
+        "fat": 0.11,
+        "kcal": 39,
+        "prot": 0.7,
+        "salt": 0.001718,
+        "fiber": 1.7,
+        "sugar": 6.99,
+        "sat_fat": 0.01
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F203100",
+        "food": "Pfirsich roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Pflaumen, roh, entsteint",
+      "per100": {
+        "kh": 10.71,
+        "fat": 0.17,
+        "kcal": 48,
+        "prot": 0.3,
+        "salt": 0.002,
+        "fiber": 1.7,
+        "sugar": 8.1,
+        "sat_fat": 0.022
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F220100",
+        "food": "Pflaume roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Pistazienkerne",
+      "per100": {
+        "kh": 7.6,
+        "fat": 51.6,
+        "kcal": 599,
+        "prot": 20.802,
+        "salt": 0.7285,
+        "fiber": 10.61,
+        "sugar": 6.62,
+        "sat_fat": 6.139
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H250100",
+        "food": "Pistazie",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Putenbrust ohne Haut, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 0.99,
+        "kcal": 105,
+        "prot": 24.1,
+        "salt": 0.115,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.36
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "V486100",
+        "food": "Pute Brust, ohne Haut, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Quinoa, trocken",
+      "per100": {
+        "kh": 59.65,
+        "fat": 6.29,
+        "kcal": 361,
+        "prot": 12.56,
+        "salt": 0.0088,
+        "fiber": 7.6,
+        "sugar": 1.75005,
+        "sat_fat": 0.643
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C118000",
+        "food": "Quinoa weiß, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Radieschen, roh",
+      "per100": {
+        "kh": 2.31,
+        "fat": 0.14,
+        "kcal": 18,
+        "prot": 1.05,
+        "salt": 0.055,
+        "fiber": 1.5,
+        "sugar": 2.133,
+        "sat_fat": 0.033
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G691100",
+        "food": "Radieschen roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Räucherlachs",
+      "per100": {
+        "kh": 0.16,
+        "fat": 9.2,
+        "kcal": 170,
+        "prot": 21.25,
+        "salt": 2.925,
+        "fiber": 0,
+        "sugar": 0.16,
+        "sat_fat": 1.73
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T410600",
+        "food": "Lachs geräuchert (Räucherlachs)",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rhabarber, roh, geputzt",
+      "per100": {
+        "kh": 1.359,
+        "fat": 0.14,
+        "kcal": 20,
+        "prot": 0.6,
+        "salt": 0.005,
+        "fiber": 3.2,
+        "sugar": 1.129,
+        "sat_fat": 0.028
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F081100",
+        "food": "Rhabarber roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rinderoberschale, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 4.527,
+        "kcal": 124,
+        "prot": 20.86,
+        "salt": 0.118,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 2.057
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "U287100",
+        "food": "Rind Oberschale, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rindertatar, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 3,
+        "kcal": 115,
+        "prot": 22,
+        "salt": 0.165,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 1.111
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "U070100",
+        "food": "Rind Tatar/Schabefleisch, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Roggenvollkorn-Knäckebrot",
+      "per100": {
+        "kh": 59.32,
+        "fat": 1.39,
+        "kcal": 327,
+        "prot": 9.44,
+        "salt": 1.3258,
+        "fiber": 19.91,
+        "sugar": 1.905,
+        "sat_fat": 0.153
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "B6A2100",
+        "food": "Roggenvollkornknäckebrot",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Roggenvollkornbrot",
+      "per100": {
+        "kh": 32.49,
+        "fat": 1.81,
+        "kcal": 193,
+        "prot": 6.04,
+        "salt": 1.1012,
+        "fiber": 9.62,
+        "sugar": 4.58,
+        "sat_fat": 0.187
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "B121000",
+        "food": "Roggenvollkornbrot",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rosenkohl, roh, geputzt",
+      "per100": {
+        "kh": 2.26,
+        "fat": 0.34,
+        "kcal": 40,
+        "prot": 4.45,
+        "salt": 0.022,
+        "fiber": 4.4,
+        "sugar": 1.58,
+        "sat_fat": 0.0511
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G332100",
+        "food": "Rosenkohl roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rote Bete, gekocht, ohne Zuckerzusatz",
+      "per100": {
+        "kh": 11,
+        "fat": 0.3,
+        "kcal": 58,
+        "prot": 1.6,
+        "salt": 0.13,
+        "fiber": 2.6,
+        "sugar": 10.4,
+        "sat_fat": 0.02
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G613132",
+        "food": "Rote Rübe/Rote Bete, gekocht",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rote Johannisbeeren, roh",
+      "per100": {
+        "kh": 4.3,
+        "fat": 0.2,
+        "kcal": 39,
+        "prot": 1.438,
+        "salt": 0.005,
+        "fiber": 3.5,
+        "sugar": 4.3,
+        "sat_fat": 0.039
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F321100",
+        "food": "Johannisbeere rot, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rote Linsen, trocken",
+      "per100": {
+        "kh": 48.8,
+        "fat": 2.17,
+        "kcal": 334,
+        "prot": 25.6,
+        "salt": 0.018,
+        "fiber": 8.5,
+        "sugar": 1.2,
+        "sat_fat": 0.379
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H730000",
+        "food": "Linse rot reif",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rote Paprika, roh, geputzt",
+      "per100": {
+        "kh": 6.19,
+        "fat": 0.2,
+        "kcal": 36,
+        "prot": 1.025,
+        "salt": 0.00312,
+        "fiber": 2.2,
+        "sugar": 6.19,
+        "sat_fat": 0.0323
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G543100",
+        "food": "Gemüsepaprika rot, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rotkohl, roh, geputzt",
+      "per100": {
+        "kh": 3.732,
+        "fat": 0.18,
+        "kcal": 28,
+        "prot": 1.563,
+        "salt": 0.028,
+        "fiber": 2.5,
+        "sugar": 3.66,
+        "sat_fat": 0.0334
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G341100",
+        "food": "Rotkohl roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Rucola, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 0.4,
+        "kcal": 21,
+        "prot": 3.6,
+        "salt": 0.075,
+        "fiber": 1.7,
+        "sugar": 0,
+        "sat_fat": 0.066
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G130100",
+        "food": "Rucola roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Sardinen in Öl, Konserve, abgetropft",
+      "per100": {
+        "kh": 0,
+        "fat": 13.9,
+        "kcal": 222,
+        "prot": 24.1,
+        "salt": 0.915,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 2.4
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T105702",
+        "food": "Sardine in Öl, Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Sauerkirschen, entsteint, ohne Zuckerzusatz",
+      "per100": {
+        "kh": 13.746,
+        "fat": 0.5,
+        "kcal": 69,
+        "prot": 0.9,
+        "salt": 0.002,
+        "fiber": 1.1,
+        "sugar": 12.746,
+        "sat_fat": 0.11
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F212100",
+        "food": "Sauerkirsche roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Schnittlauch, frisch",
+      "per100": {
+        "kh": 1.54,
+        "fat": 0.74,
+        "kcal": 29,
+        "prot": 2.6,
+        "salt": 0.024,
+        "fiber": 2.6,
+        "sugar": 1.54,
+        "sat_fat": 0.094
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G081100",
+        "food": "Schnittlauch roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Schwarzer Pfeffer, gemahlen",
+      "per100": {
+        "kh": 46.07,
+        "fat": 2.77,
+        "kcal": 304,
+        "prot": 10.92,
+        "salt": 0.032,
+        "fiber": 25.5,
+        "sugar": 0.67,
+        "sat_fat": 0.781
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R258100",
+        "food": "Pfeffer schwarz, getrocknet",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Schweinefilet, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 2.97,
+        "kcal": 118,
+        "prot": 22.79,
+        "salt": 0.1225,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.91
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "U611100",
+        "food": "Schwein Filet/Lende, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Seelachsfilet, roh",
+      "per100": {
+        "kh": 0,
+        "fat": 2.39,
+        "kcal": 99,
+        "prot": 19.32,
+        "salt": 0.1298,
+        "fiber": null,
+        "sugar": 0,
+        "sat_fat": 0.641
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T207100",
+        "food": "Köhler/Seelachs, roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {
+          "fiber": "<LOD"
+        }
+      }
+    },
+    {
+      "label": "Seidentofu",
+      "per100": {
+        "kh": 0,
+        "fat": 2.9,
+        "kcal": 46,
+        "prot": 4.57,
+        "salt": 0.018,
+        "fiber": 0.6,
+        "sugar": 0,
+        "sat_fat": 0.45
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H861100",
+        "food": "Seidentofu",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Seitan",
+      "per100": {
+        "kh": 4,
+        "fat": 7.2,
+        "kcal": 199,
+        "prot": 28.4,
+        "salt": 1.6312,
+        "fiber": 2.1,
+        "sugar": 0.475,
+        "sat_fat": 0.651
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C558000",
+        "food": "Fleischersatz glutenhaltig (Seitan)",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Senf",
+      "per100": {
+        "kh": 2.94,
+        "fat": 6.96,
+        "kcal": 111,
+        "prot": 5.51,
+        "salt": 3.275,
+        "fiber": 4.5,
+        "sugar": 2.76,
+        "sat_fat": 0.496
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R132000",
+        "food": "Senf mittelscharf",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Sesamsamen",
+      "per100": {
+        "kh": 1.42,
+        "fat": 50.4,
+        "kcal": 565,
+        "prot": 20.896,
+        "salt": 0.112,
+        "fiber": 11.18,
+        "sugar": 1.2,
+        "sat_fat": 7.55
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H420100",
+        "food": "Sesam",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Skyr natur",
+      "per100": {
+        "kh": 3.19,
+        "fat": 0.84,
+        "kcal": 64,
+        "prot": 10.35,
+        "salt": 0.0832,
+        "fiber": 0.18,
+        "sugar": 3.14,
+        "sat_fat": 0.47
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "M710100",
+        "food": "Skyr, Frischkäse < 10 % Fett i. Tr.",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Sojasauce",
+      "per100": {
+        "kh": 5.47,
+        "fat": 0.88,
+        "kcal": 66,
+        "prot": 6.3,
+        "salt": 11.5325,
+        "fiber": 1.14,
+        "sugar": 4.89,
+        "sat_fat": 0.34
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R143000",
+        "food": "Sojasauce/Sojasoße",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Spargel, roh, geputzt",
+      "per100": {
+        "kh": 3.98,
+        "fat": 0.156,
+        "kcal": 28,
+        "prot": 1.96,
+        "salt": 0.00535,
+        "fiber": 1.4,
+        "sugar": 3.8,
+        "sat_fat": 0.0279
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G450100",
+        "food": "Spargel roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Speisegelatine, trocken",
+      "per100": {
+        "kh": 0,
+        "fat": 0.1,
+        "kcal": 341,
+        "prot": 85.1,
+        "salt": 0.412,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0.042
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R468000",
+        "food": "Gelatine/Speisegelatine",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Speisesalz",
+      "per100": {
+        "kh": 0,
+        "fat": 0,
+        "kcal": 0,
+        "prot": 0,
+        "salt": 95.3625,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "R111100",
+        "food": "Steinsalz",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Spinat, roh, geputzt",
+      "per100": {
+        "kh": 0.93,
+        "fat": 0.3,
+        "kcal": 18,
+        "prot": 2.067,
+        "salt": 0.125,
+        "fiber": 1.8,
+        "sugar": 0.75,
+        "sat_fat": 0.03
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G211100",
+        "food": "Spinat roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Spitzkohl, roh, geputzt",
+      "per100": {
+        "kh": 4.54,
+        "fat": 0.18,
+        "kcal": 31,
+        "prot": 1.21,
+        "salt": 0.045,
+        "fiber": 3,
+        "sugar": 4.4,
+        "sat_fat": 0.022
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G344100",
+        "food": "Spitzkohl roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Starker Kaffee, gebrüht, ungesüßt",
+      "per100": {
+        "kh": 0,
+        "fat": 0,
+        "kcal": 1,
+        "prot": 0.12,
+        "salt": 0.01,
+        "fiber": 0.31425,
+        "sugar": 0,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "N410100",
+        "food": "Kaffee (Getränk)",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Tahin, Sesampaste",
+      "per100": {
+        "kh": 0.7,
+        "fat": 56,
+        "kcal": 595,
+        "prot": 18,
+        "salt": 0.14,
+        "fiber": 8.2,
+        "sugar": 0.3,
+        "sat_fat": 8.4
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "Q901000",
+        "food": "Tahin (Sesammus)",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Thunfisch im eigenen Saft, Konserve, abgetropft",
+      "per100": {
+        "kh": 0,
+        "fat": 0.41,
+        "kcal": 95,
+        "prot": 22.87,
+        "salt": 0.9,
+        "fiber": null,
+        "sugar": 0,
+        "sat_fat": 0.1583
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "T121902",
+        "food": "Thunfisch im eigenen Saft, Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {
+          "fiber": "<LOD"
+        }
+      }
+    },
+    {
+      "label": "Tomaten, roh",
+      "per100": {
+        "kh": 3.25,
+        "fat": 0.11,
+        "kcal": 22,
+        "prot": 0.95,
+        "salt": 0.01,
+        "fiber": 1.3,
+        "sugar": 3.25,
+        "sat_fat": 0.0216
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G561100",
+        "food": "Tomate roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Vollei ohne Schale, roh (50 g ≈ 1 Ei)",
+      "per100": {
+        "kh": 0.34,
+        "fat": 9,
+        "kcal": 135,
+        "prot": 13.175,
+        "salt": 0.385,
+        "fiber": 0,
+        "sugar": 0.34,
+        "sat_fat": 2.437
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "E111100",
+        "food": "Hühnerei roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Walnusskerne",
+      "per100": {
+        "kh": 3,
+        "fat": 70.6,
+        "kcal": 721,
+        "prot": 16.07,
+        "salt": 0,
+        "fiber": 4.6,
+        "sugar": 2.68,
+        "sat_fat": 6.516
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H120100",
+        "food": "Walnuss",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Wasser",
+      "per100": {
+        "kh": 0,
+        "fat": 0,
+        "kcal": 0,
+        "prot": 0,
+        "salt": 0.0058,
+        "fiber": 0,
+        "sugar": 0,
+        "sat_fat": 0
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "N110000",
+        "food": "Trinkwasser",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Weichweizengrieß",
+      "per100": {
+        "kh": 73.97,
+        "fat": 0.88,
+        "kcal": 355,
+        "prot": 10.72,
+        "salt": 0.0018,
+        "fiber": 4.06,
+        "sugar": 0.76504,
+        "sat_fat": 0.1
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "C218000",
+        "food": "Weichweizen Grieß",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Weiße Bohnen, Konserve, abgetropft",
+      "per100": {
+        "kh": 17.72,
+        "fat": 0.597,
+        "kcal": 130,
+        "prot": 9.0383,
+        "salt": 0.622,
+        "fiber": 7.136,
+        "sugar": 0.785,
+        "sat_fat": 0.104
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "H740902",
+        "food": "Gartenbohne reif, Konserve, abgetropft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Wirsing, roh, geputzt",
+      "per100": {
+        "kh": 4.1,
+        "fat": 0.32,
+        "kcal": 37,
+        "prot": 2.779,
+        "salt": 0.022,
+        "fiber": 2.8,
+        "sugar": 3.5,
+        "sat_fat": 0.057
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G343100",
+        "food": "Wirsing roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Zimt, gemahlen",
+      "per100": {
+        "kh": 27.499999999999993,
+        "fat": 1.24,
+        "kcal": 247,
+        "prot": 3.99,
+        "salt": 0.025,
+        "fiber": 53.1,
+        "sugar": 2.17,
+        "sat_fat": 0.345
+      },
+      "source": {
+        "url": "https://fdc.nal.usda.gov/food-details/171320/nutrients",
+        "code": "171320",
+        "food": "Spices, cinnamon, ground",
+        "kind": "usda-sr-legacy",
+        "name": "USDA FoodData Central · SR Legacy",
+        "method": "Verfügbare Kohlenhydrate angenähert als Gesamtkohlenhydrate minus Ballaststoffe; Salz = Natrium × 2,5.",
+        "license": "Public domain"
+      }
+    },
+    {
+      "label": "Zitronensaft, frisch",
+      "per100": {
+        "kh": 1.7,
+        "fat": 0.3,
+        "kcal": 30,
+        "prot": 0.63,
+        "salt": 0.00935,
+        "fiber": 0.129,
+        "sugar": 1.7,
+        "sat_fat": 0.105
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "F601600",
+        "food": "Zitronensaft",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Zucchini, roh, geputzt",
+      "per100": {
+        "kh": 3,
+        "fat": 0.287,
+        "kcal": 22,
+        "prot": 1.3,
+        "salt": 0.0027,
+        "fiber": 1.1,
+        "sugar": 2,
+        "sat_fat": 0.068
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G582100",
+        "food": "Zucchini roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    },
+    {
+      "label": "Zwiebel, roh, geschält",
+      "per100": {
+        "kh": 6.01,
+        "fat": 0.15,
+        "kcal": 34,
+        "prot": 1.156,
+        "salt": 0.022,
+        "fiber": 1.4,
+        "sugar": 6.01,
+        "sat_fat": 0.025
+      },
+      "source": {
+        "doi": "10.25826/Data20251217-134202-0",
+        "url": "https://www.blsdb.de/download",
+        "code": "G480100",
+        "food": "Speisezwiebel roh",
+        "kind": "bls-4.0",
+        "name": "MRI · BLS 4.0 (2025)",
+        "license": "CC BY 4.0",
+        "qualifiers": {}
+      }
+    }
+  ]
+}

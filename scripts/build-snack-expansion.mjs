@@ -1,10 +1,11 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {roundedNutrition,basisIngredientText,NUTRIENTS,basisMatchesRecipe} from '../src/nutrition-calculation.mjs';
 import {nutritionIssues} from '../src/domain.mjs';
 import {titleKey} from './build-recipe-expansion.mjs';
+import {writePrivateImport} from './private-import-file.mjs';
 
 export const BATCH='snacks-20261108';
 export const TYPES=['kuchen','kekse','sonstiges'];
@@ -84,13 +85,13 @@ export function snackSQL(rows){
 async function main(){
  const args=process.argv.slice(2),get=key=>{const i=args.indexOf(key);return i<0?null:args[i+1];};
  if(!get('--input')||!get('--output')||!get('--existing'))throw Error('Erforderlich: --input PRIVATE_BLUEPRINTS.json --existing PRIVATE_INVENTORY.json --output PRIVATE_RESULT.json');
- const refs=JSON.parse(await readFile(new URL('../data/recipe-expansion-20261101.json',import.meta.url),'utf8')).referenceLibrary;
+ const refs=JSON.parse(await readFile(new URL('../data/food-references.json',import.meta.url),'utf8')).foods;
  const additionalReferences=JSON.parse(await readFile(new URL('../data/snack-nutrition-references.json',import.meta.url),'utf8'));
  const flavours=JSON.parse(await readFile(new URL('../data/snack-flavour-references.json',import.meta.url),'utf8'));
  const inventory=JSON.parse(await readFile(get('--existing'),'utf8')),existingTitles=inventory.map(x=>typeof x==='string'?x:x.title);
  const blueprints=JSON.parse(await readFile(get('--input'),'utf8'));
  const result=buildSnacks({blueprints,references:refs,additionalReferences,flavours,existingTitles});
- await writeFile(get('--output'),JSON.stringify(result,null,2)+'\n');
+ await writePrivateImport(get('--output'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result.audit,null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});

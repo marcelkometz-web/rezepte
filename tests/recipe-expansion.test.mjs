@@ -1,8 +1,9 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';
-import{buildExpansion,titleKey,coreIngredientKey,COURSE_COUNTS,DATA_URL,expansionSQL,originalTags,stewRetagSQL}from'../scripts/build-recipe-expansion.mjs';
+import test from'node:test';import assert from'node:assert/strict';
+import {loadRecipeFixture} from './fixtures/recipe-import.mjs';
+import{buildExpansion,titleKey,coreIngredientKey,COURSE_COUNTS,expansionSQL,originalTags,stewRetagSQL}from'../scripts/build-recipe-expansion.mjs';
 import{NUTRIENTS,roundedNutrition,basisMatchesRecipe,basisIngredientText}from'../src/nutrition-calculation.mjs';
 import{categories,nutritionIssues}from'../src/domain.mjs';
-const data=JSON.parse(await readFile(DATA_URL,'utf8'));
+const data=await loadRecipeFixture();
 test('220 complete recipes reproduce from the supplied reference foods and explicit blueprints',()=>{
  const built=buildExpansion(data.referenceLibrary,data.blueprints,{existingTitleCheck:data.existingTitleCheck});assert.deepEqual(built,data);assert.equal(data.recipes.length,220);assert.deepEqual(data.audit.counts,COURSE_COUNTS);assert.equal(data.referenceLibrary.length,121);assert.equal(data.existingTitleCheck.count,384);assert.equal(data.existingTitleCheck.collisionCount,0);assert.match(data.existingTitleCheck.sha256,/^[a-f0-9]{64}$/);
 });
@@ -21,7 +22,10 @@ test('category thresholds and portion ranges never promote unknown data to low-c
   assert.ok(tags.includes('ohne_haushaltszucker'));assert.ok(!tags.includes('zuckerfrei'));assert.ok(!tags.includes('fettverbrennung'));assert.ok(!tags.includes('stoffwechsel'));
   if(course==='eintoepfe')assert.ok(tags.includes('eintoepfe')&&tags.includes('mittag')&&tags.includes('abend'));
  }
- assert.equal(data.audit.highprotein,185);assert.equal(data.audit.lowcarb,132);assert.equal(data.audit.stews,24);
+ assert.equal(data.audit.highprotein,185);
+ assert.equal(data.audit.lowcarb,data.recipes.filter(row=>row.kh!==null&&row.kh<=30).length);
+ assert.equal(data.audit.stews,data.recipes.filter(row=>categories(row.category).includes('eintoepfe')).length);
+ if(process.env.PRIVATE_RECIPE_FIXTURE){assert.equal(data.audit.lowcarb,132);assert.equal(data.audit.stews,24);}
 });
 test('all names and core ingredient sets are distinct; supplied existing title collisions fail the build',()=>{
  assert.equal(new Set(data.recipes.map(row=>titleKey(row.title))).size,220);assert.equal(new Set(data.blueprints.map(coreIngredientKey)).size,220);
