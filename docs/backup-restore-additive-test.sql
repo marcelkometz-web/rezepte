@@ -1,4 +1,4 @@
--- Run only after backup-restore-additive.sql has been reviewed/applied.
+-- Run only after supabase/migrations/20261101030321_recipe_additive_hub_backup_restore.sql has been reviewed/applied.
 -- Synthetic collection rows and private receipts are rolled back together.
 begin;
 set local role service_role;
