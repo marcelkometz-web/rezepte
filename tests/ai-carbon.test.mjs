@@ -71,6 +71,26 @@ async function call(app,value=body(app),options){const response=await handlers[a
 function claimed(){return state.rpcs.filter(call=>call.name==='rg_claim_ai_request_v2');}
 function assertNoProviderAccess(){assert.equal(state.fetches.length,0);assert.equal(state.rpcs.some(call=>call.name==='rg_get_ai_provider_key'),false);assert.equal(claimed().length,0);}
 
+test('the general family assistant uses the existing membership, model, quota and consent checks',async()=>{
+  const question=body('recipes',{mode:'assistant',question:'Was gibt es heute Neues?',webSearch:true});
+  initial();state.member=null;
+  assert.equal((await call('recipes',question)).status,403);assertNoProviderAccess();
+  initial();state.session=false;
+  assert.equal((await call('recipes',question)).status,401);assertNoProviderAccess();
+  initial();state.caps.ai=false;
+  assert.equal((await call('recipes',question)).status,403);assertNoProviderAccess();
+  initial();
+  assert.equal((await call('recipes',{...question,consent:false})).status,400);assertNoProviderAccess();
+  initial();state.quota=false;
+  assert.equal((await call('recipes',question)).status,429);assert.equal(state.fetches.length,0);
+  initial();
+  assert.equal((await call('recipes',question)).status,200);
+  assert.deepEqual(claimed().map(hit=>hit.args),[{provider:'gemini',model:carbon}]);
+  const payload=state.fetches[0].payload;
+  assert.match(payload.systemInstruction.parts[0].text,/Alltags-Assistent/);
+  assert.deepEqual(payload.tools,[{google_search:{}}]);
+});
+
 for(const app of ['recipes','garden']){
   const options=app==='garden'?gardenOptions:{};
   test(`${app}: legacy and canonical selections share Carbon permission, while quota keeps the permitted policy ID`,options,async()=>{
