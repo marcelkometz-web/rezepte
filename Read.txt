@@ -408,6 +408,12 @@ EINTÖPFE UND MENÜBEGLEITER
 
 
 GEMEINSAME KI-ZUGÄNGE, HILFE UND DEINE KANÄLE
+Gemini 4 Argon heißt in der Modellauswahl jetzt Gemini 4 Carbon. Vorhandene
+Modellwahlen und Freigaben werden übernommen. Carbon kann mehr Denktokens
+verbrauchen und länger brauchen; für Alltagsfragen ist Flash meist sparsamer.
+Bei einer unvollständigen Antwort die Frage vereinfachen oder die Antworttiefe
+reduzieren. Es gibt keinen automatischen kostenpflichtigen Wiederholungsversuch.
+
 Unter Zuhause → KI-Zugänge verwalten entsperrt ihr die Einrichtung mit dem aktuellen App-Passwort. Die Familienverwaltung hinterlegt OpenAI und Gemini einmalig, jede Person wählt ihren Anbieter für alle drei Apps. Die Schlüssel sind verschlüsselt und nicht Teil von Sicherungen. Die API wird getrennt vom ChatGPT-Abo abgerechnet.
 READ/Bedienhilfe leuchtet in Mint, Impressum in Pink. Die bestätigten Profil-Schaltflächen öffnen ein neues Fenster ohne Seitenverweis oder App-Daten:
 Instagram: https://www.instagram.com/diegartenmutti86/

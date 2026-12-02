@@ -1,5 +1,6 @@
 import { createRecipeController } from './recipes-ui.js';
 import { createSharedAuth } from './shared-auth.mjs';
+import { canonicalModel, permittedModels, aiRequestTimeout } from './ai-models.mjs';
 (() => {
   (() => {
     function Ri({ basePath: t, isSafe: e, onPending: n = () => {
@@ -5627,7 +5628,7 @@ ${y}`;
       if (!C(r)) throw new Error("Der Eintrag hat sich inzwischen ge\xE4ndert oder dein Zugriff wurde entzogen. Bitte aktualisieren.");
     }
     async function Dt(t) {
-      let e = await Be.functions.invoke("garden-ai", { body: t, timeout: 55e3 });
+      let e = await Be.functions.invoke("garden-ai", { body: t, timeout: aiRequestTimeout(t.provider, t.model) });
       if (e.error) {
         let n = "Die KI-Funktion ist nicht erreichbar. Pr\xFCfe die Einrichtung in Supabase.";
         try {
@@ -6522,7 +6523,7 @@ Eure Ideen wachsen weiter.`, description: "Ein guter Platz f\xFCr Gartenpl\xE4ne
       })();
       return pi.set(a, l), l;
     }
-    var mi = [{ id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite" }, { id: "gemini-3.1-pro-preview", label: "Gemini 3.1 Pro (Vorschau)" }, { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash" }, { id: "gemini-4-argon", label: "Gemini 4 Argon" }];
+    var mi = [{ id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite" }, { id: "gemini-3.1-pro-preview", label: "Gemini 3.1 Pro (Vorschau)" }, { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash" }, { id: "gemini-4-carbon", label: "Gemini 4 Carbon", warning: "Kann mehr Denktokens verbrauchen und länger brauchen. Für Alltagsfragen ist Flash meist sparsamer." }];
     var bi = [{ id: "gpt-5.4-mini", label: "GPT-5.4 mini \xB7 schnell & sparsam" }, { id: "gpt-5.5", label: "GPT-5.5" }, { id: "gpt-6-astra", label: "GPT-6 Astra \xB7 wichtige Fragen", warning: "Hoher Token- und Kostenverbrauch m\xF6glich. Nur f\xFCr wichtige Fragen nutzen." }];
     function Jo(t) {
       let { h: e, button: n, small: r, field: i, formError: a, formAction: s, perform: l, notify: c, container: u, active: d, getToken: h, usersView: g, changePassword: f, recover: m, close: b, refresh: v } = t, y = async (P) => {
@@ -6549,7 +6550,7 @@ Eure Ideen wachsen weiter.`, description: "Ein guter Platz f\xFCr Gartenpl\xE4ne
         } else {
           let U = i("Anfragen je Familie pro Stunde", "ai_hour_limit", z.ai_hour_limit, { type: "number", required: true, min: 1, max: 200, step: 1 }), L = i("Anfragen je Familie pro 24 Stunden", "ai_day_limit", z.ai_day_limit, { type: "number", required: true, min: 1, max: 2e3, step: 1 }), oe = {};
           ne.append(r("Gemeinsame Grenzen f\xFCr alle Mitglieder und beide Anbieter. Auch Verbindungstests z\xE4hlen. Die Zeitfenster beginnen mit der ersten zugelassenen Anfrage und laufen eine Stunde beziehungsweise 24 Stunden. Abgelehnte Anfragen z\xE4hlen nicht weiter."), U, L);
-          for (let [ee, _e, ie] of [["gemini", "Google Gemini", mi], ["openai", "ChatGPT / OpenAI", bi]]) oe[ee] = ie.map((me) => ({ id: me.id, ..._(me.label, z.models[ee].includes(me.id), me.warning) })), ne.append(e("fieldset", { class: "admin-models" }, e("legend", {}, _e), oe[ee].map((me) => me.node)));
+          for (let [ee, _e, ie] of [["gemini", "Google Gemini", mi], ["openai", "ChatGPT / OpenAI", bi]]) oe[ee] = ie.map((me) => ({ id: me.id, ..._(me.label, permittedModels(ee, z.models[ee]).includes(me.id), me.warning) })), ne.append(e("fieldset", { class: "admin-models" }, e("legend", {}, _e), oe[ee].map((me) => me.node)));
           ne.append(r("Ohne angekreuztes Modell ist dieser Anbieter gesperrt. Die Freigabe garantiert keine Verf\xFCgbarkeit beim Anbieter. Anfragelimits sind kein Euro- oder Tokenbudget: verbindliche Ausgabenlimits zus\xE4tzlich beim API-Anbieter setzen.")), R = () => ({ ...q(), ai_hour_limit: Number(U.querySelector("input").value), ai_day_limit: Number(L.querySelector("input").value), models: Object.fromEntries(Object.entries(oe).map(([ee, _e]) => [ee, _e.filter((ie) => ie.input.checked).map((ie) => ie.id)])) });
         }
         ne.append(e("button", { type: "submit", class: "button" }, "Zentrale Einstellungen speichern")), ne.addEventListener("submit", (U) => {
@@ -6645,7 +6646,7 @@ Eure Ideen wachsen weiter.`, description: "Ein guter Platz f\xFCr Gartenpl\xE4ne
     }
     function An(t) {
       let e = t === "openai" ? bi : mi, n = p.data?.capabilities?.models?.[t];
-      return Array.isArray(n) ? e.filter((r) => n.includes(r.id)) : e;
+      return Array.isArray(n) ? e.filter((r) => permittedModels(t, n).includes(r.id)) : e;
     }
     function Tn(t = At()) {
       if (We ??= {}, !Object.hasOwn(We, t)) {
@@ -6654,6 +6655,9 @@ Eure Ideen wachsen weiter.`, description: "Ein guter Platz f\xFCr Gartenpl\xE4ne
         } catch {
           We[t] = "";
         }
+        const previous = We[t];
+        We[t] = canonicalModel(t, previous);
+        if (previous !== We[t]) { try { localStorage.setItem(cl(t), We[t]); } catch {} }
         An(t).some((e) => e.id === We[t]) || (We[t] = "");
       }
       return We[t] && !An(t).some((e) => e.id === We[t]) && (We[t] = ""), We[t];
