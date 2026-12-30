@@ -1,3 +1,4 @@
+import {matchesChristmas} from './christmas.mjs';
 import {createRecipeSearch} from './recipe-search.mjs';
 export const MEALS = { fruehstueck:'Frühstück', mittag:'Mittagessen', abend:'Abendessen', dessert:'Nachtisch', snacks:'Snacks' };
 export const SNACK_TYPES = { kuchen:'Kuchen', kekse:'Kekse', sonstiges:'Sonstiges' };
@@ -75,6 +76,7 @@ export function meals(recipe) {
 }
 export function matches(recipe,query='',filter='all',favorites=[]) {
   const cats=categories(recipe.category);
+  if(!matchesChristmas(recipe,filter,cats)) return false;
   if(filter==='favorites'&&!favorites.map(String).includes(String(recipe.id))) return false;
   if(filter==='airfryer'&&!recipe.airfryer&&!recipe.airfryer_step) return false;
   if(filter==='highprotein'&&(!Number.isFinite(Number(recipe.prot))||Number(recipe.prot)<25)) return false;
