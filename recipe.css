@@ -9,6 +9,62 @@
 
 .sidebar-bottom>.text-button{display:block}.sidebar-bottom>p{overflow-wrap:anywhere}
 
+.recipe-categories {
+  --category-neon: #7bf5ce;
+  --category-line: #63cfae;
+  margin: 14px 0 24px;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--category-line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 0 18px #3cf3ba26;
+}
+:root[data-season=light] .recipe-categories { --category-line: #23755f; }
+.recipe-categories h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+.recipe-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 8px;
+}
+.recipe-categories .chip {
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--category-line);
+  border-radius: 12px;
+  background: var(--input);
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.recipe-categories .chip:hover { background: var(--paper-raised); }
+.recipe-categories .chip.active {
+  background: var(--category-neon);
+  color: #06271d;
+  box-shadow: 0 0 12px #3cf3ba59;
+}
+.recipe-categories :is(.chip, summary):focus-visible {
+  outline: 2px solid var(--category-line);
+  outline-offset: 3px;
+}
+.recipe-extra-filters > summary {
+  padding: 10px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.recipe-extra-filters[open] > .recipe-category-grid { margin-top: 10px; }
+@media (max-width: 540px) {
+  .recipe-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Textmeldungen dürfen die darunterliegenden Links auf kleinen Displays nicht sperren. */
 .notifications>.toast{pointer-events:none}
 
