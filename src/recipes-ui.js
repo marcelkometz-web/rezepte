@@ -48,14 +48,15 @@ export function createRecipeController(ctx){
   const out=blob&&res.ok?await res.blob():await res.json().catch(()=>({}));if(!active())throw Error('Die Anmeldung hat sich geändert. Bitte erneut versuchen.');if(!res.ok){const e=Error(out.error||'Die Anfrage konnte nicht abgeschlossen werden.');e.status=res.status;throw e;}return out;
  }
  async function load({quiet=false}={}){
-  if(loadPromise)return loadPromise;const uid=p().user?.id,epoch=state.epoch;if(!uid||!p().data?.membership)return;
+  if(loadPromise)return loadPromise;const uid=p().user?.id,epoch=state.epoch;if(!uid||!p().data?.membership)return false;
   state.loading=true;
-  loadPromise=(async()=>{try{const data=await api('boot');if(epoch!==state.epoch||uid!==p().user?.id)return;
-   const changed=JSON.stringify([state.recipes.map(r=>[r.id,r.revision]),state.notes,state.canEdit,state.rights])!==JSON.stringify([data.recipes.map(r=>[r.id,r.revision]),data.notes,data.canEdit,data.rights]);
+  loadPromise=(async()=>{try{const data=await api('boot');if(epoch!==state.epoch||uid!==p().user?.id)return false;
+   const changed=!state.loaded||Boolean(state.error)||JSON.stringify([state.recipes.map(r=>[r.id,r.revision]),state.notes,state.canEdit,state.admin,state.rights])!==JSON.stringify([data.recipes.map(r=>[r.id,r.revision]),data.notes,data.canEdit,data.admin,data.rights]);
    Object.assign(state,data,{loaded:true,error:'',userId:uid});
    if(!quiet||changed)rerender();
    if(linkedRecipe){const id=linkedRecipe;linkedRecipe=null;const url=new URL(location.href);url.searchParams.delete('recipe');history.replaceState(null,'',url);queueMicrotask(()=>{if(epoch===state.epoch&&state.recipes.some(r=>String(r.id)===id))detail(id);});}
-  }catch(e){if(epoch!==state.epoch)return;state.error=e.message;if(e.status===401||e.status===403){state.recipes=[];state.notes=[];state.rights=[];state.canEdit=false;state.admin=false;state.loaded=false;images.clear();}if(!quiet)notify(e.message,true);rerender();}finally{if(epoch===state.epoch){state.loading=false;loadPromise=null;}}})();return loadPromise;
+   return true;
+  }catch(e){if(epoch!==state.epoch)return false;state.error=e.message;if(e.status===401||e.status===403){state.recipes=[];state.notes=[];state.rights=[];state.canEdit=false;state.admin=false;state.loaded=false;images.clear();}if(!quiet)notify(e.message,true);rerender();return false;}finally{if(epoch===state.epoch){state.loading=false;loadPromise=null;}}})();return loadPromise;
  }
  function reset(){harvestIdeas.clear();globalThis.privateBackup?.clear?.();globalThis.appNavigation?.reset?.();state.epoch++;state.recipes=[];state.notes=[];state.rights=[];state.canEdit=false;state.admin=false;state.chat=[];state.loaded=false;state.loading=false;state.userId=null;state.error='';state.query='';state.filter='all';state.limit=24;loadPromise=null;
   images.clear();if(state.channel){client().removeChannel(state.channel);state.channel=null;}clearInterval(timer);timer=null;clearInterval(quoteTimer);quoteTimer=null;clearTimeout(liveTimer);liveTimer=null;eggDialog?.close();stopReading();releaseWake();
@@ -67,9 +68,16 @@ export function createRecipeController(ctx){
  const navigationPages=new Set(['overview','daily','plants','beds','notes','settings']);let navigationMoving=false;
  const navigationReady=()=>Boolean(ctx.navigationAllowed?ctx.navigationAllowed():p().user&&p().data?.membership&&!p().data?.capabilities?.blocked&&!p().loading);
  function reportNavigation(){globalThis.appNavigation?.report?.({page:navigationPages.has(p().view)?p().view:'overview',ready:navigationReady()&&navigationPages.has(p().view),busy:navigationMoving||Boolean(ctx.navigationBusy?.())||Boolean(document.querySelector('form[data-busy]'))});}
- globalThis.appNavigation?.register?.({app:'rezepte',navigate:async route=>{
+ const navigationBusy=()=>navigationMoving||ctx.navigationBusy?.()||dialog.open||eggDialog?.open||document.querySelector('form[data-busy],form[data-dirty],[data-drawing="true"]');
+ async function refreshFromNavigation(){
+  if(!navigationReady()||navigationBusy())return false;
+  const view=p().view,epoch=state.epoch;
+  const [ok]=await Promise.all([load({quiet:true}),['notes','settings'].includes(view)?ctx.refresh?.():null]);
+  return ok&&epoch===state.epoch&&navigationReady();
+ }
+ globalThis.appNavigation?.register?.({app:'rezepte',refresh:refreshFromNavigation,navigate:async route=>{
   if(route?.app!=='rezepte'||!navigationPages.has(route?.page)||!navigationReady())return false;
-  if(navigationMoving||ctx.navigationBusy?.()||dialog.open||eggDialog?.open||document.querySelector('form[data-busy],form[data-dirty],[data-drawing="true"]')){notify('Bitte schließe offene Fenster und speichere deine Eingaben, bevor du die Seite wechselst.');return false;}
+  if(navigationBusy()){notify('Bitte schließe offene Fenster und speichere deine Eingaben, bevor du die Seite wechselst.');return false;}
   navigationMoving=true;reportNavigation();try{go(route.page);return true;}finally{navigationMoving=false;reportNavigation();}
  }});
 

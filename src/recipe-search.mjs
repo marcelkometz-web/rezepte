@@ -4,6 +4,7 @@
 const FOOD_ALIASES = [
   ['Hähnchen','Hühnchen','Huhn','Hühner','Chicken'], ['Rind','Rinder','Rindfleisch'],
   ['Hackfleisch','Hack','Rinderhack'], ['Schwein','Schweinefleisch'], ['Pute','Puten'],
+  ['Gans','Gänse','Gänsefleisch'], ['Ente','Enten','Entenfleisch'],
   ['Garnele','Garnelen','Shrimps'], ['Speck','Bacon'],
   ['Möhre','Möhren','Karotte','Karotten'], ['Kartoffel','Kartoffeln'],
   ['Süßkartoffel','Süßkartoffeln'], ['Paprika','Paprikaschote','Paprikaschoten','Spitzpaprika','Gemüsepaprika','Ofenpaprika','Paprikamark'],
@@ -79,7 +80,7 @@ export function createRecipeSearch(ingredientNames, normalize) {
   for(const name of [...ingredientNames,...COMMON_FOODS].map(normalize))if(!groups.some(group=>group.includes(name)))groups.push([name]);
   const wordMatches=(word,alias)=>word===alias||(alias.length>=4&&word.startsWith(alias));
   return (recipe,query='')=>{
-    const terms=normalize(query).split(/[\s,;+]+/).filter(Boolean);
+    const terms=normalize(query).split(/[\s,;+]+/).filter(Boolean).map(term=>term==='rouladen'?'roulade':term);
     if(!terms.length)return true;
     if(terms.some(term=>(SPICE_WORD.test(term)&&term!=='curry')||SPICE_FORM.test(term)||SEASONING.test(term)))return false;
     const ingredients=searchableIngredients(ingredientText(recipe,normalize)),tokens=words(ingredients),title=normalize(recipe.title);

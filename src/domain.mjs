@@ -10,7 +10,7 @@ export const SIDES = {
   kartoffeln:{ name:'Kartoffeln · 150 g', kcal:110, prot:3, kh:23, sugar:1.2, fat:.2, amount:'150 g gekochte Kartoffeln' }
 };
 export const INGREDIENT_GROUPS = {
-  'Fleisch & Fisch':['Hähnchen','Rind','Hackfleisch','Schwein','Pute','Lachs','Garnelen','Thunfisch','Speck'],
+  'Fleisch & Fisch':['Hähnchen','Rind','Hackfleisch','Schwein','Pute','Gans','Ente','Lachs','Garnelen','Thunfisch','Speck'],
   'Gemüse':['Brokkoli','Wirsing','Zucchini','Blumenkohl','Spinat','Kohlrabi','Lauch','Möhren','Kartoffeln','Süßkartoffel','Paprika','Tomaten','Gurke','Pilze','Bohnen','Erbsen','Spitzkohl','Avocado','Kürbis','Aubergine'],
   'Proteine & Milch':['Eier','Quark','Feta','Mozzarella','Parmesan','Frischkäse','Sahne','Joghurt','Butter','Tofu'],
   'Weitere Zutaten':['Knoblauch','Zwiebel','Schalotte','Chili','Ingwer','Senf','Tomatenmark','Nüsse','Mandeln']
